@@ -2842,9 +2842,11 @@ function finishRace(){
    20 Aufgaben, nur ein Versuch, keine Hilfe, kein XP, keine Cookies. Schwierigkeit: 20 % Level 5, 20 % Level 4, 30 % Level 3, 30 % Level 2.
    Die Schüler wählen die Kategorien. Die Level werden so auf die Kategorien verteilt, dass jede Kategorie etwa gleich schwer geprüft wird. */
 const EXAM_LEVELS=[[4,4],[3,4],[2,6],[1,6]];   /* [Level-Index, Anzahl]: Level 5 ×4, Level 4 ×4, Level 3 ×6, Level 2 ×6 */
+const EXAM_LEVELS_EASY=(typeof TOPIC!=='undefined'&&TOPIC.examLevelsEasy)||[[3,4],[2,8],[1,8]];   /* Prüfung leicht: ohne das höchste Level (hier: Level 4 ×4, Level 3 ×8, Level 2 ×8) */
+let examDiff='hard';   /* 'hard' = Prüfung schwer (Standard), 'easy' = leicht */
 function examCats(){return TOPIC.options.choices.filter(c=>c.v!=='mix');}
 function examPlan(cats){
-  let levels=[];EXAM_LEVELS.forEach(x=>{for(let i=0;i<x[1];i++)levels.push(x[0]);});   /* absteigend sortiert */
+  let levels=[];(examDiff==='easy'?EXAM_LEVELS_EASY:EXAM_LEVELS).forEach(x=>{for(let i=0;i<x[1];i++)levels.push(x[0]);});   /* absteigend sortiert */
   let N=levels.length,cnt={},sum={};cats.forEach(c=>{cnt[c]=0;sum[c]=0;});
   /* 1) verteilen: immer an die Kategorie mit den wenigsten Aufgaben, bei Gleichstand an die mit der kleinsten Level-Summe (Rest zufällig) */
   let slots=levels.map(l=>{
@@ -2881,15 +2883,16 @@ function examBtnClick(){
   }
   if(race.active||gameOpen)return;
   let box=document.getElementById('examCats');
-  box.innerHTML=examCats().map(c=>'<label class="exrow"><input type="checkbox" value="'+c.v+'" checked onchange="examSetupCheck()"> '+c.label+'</label>').join('');
+  box.innerHTML='<div class="exrow" style="cursor:default;margin-bottom:6px"><b>Schwierigkeit:</b> <label style="margin-left:10px;cursor:pointer"><input type="radio" name="exdiff" value="easy"> leicht</label> <label style="margin-left:10px;cursor:pointer"><input type="radio" name="exdiff" value="hard" checked> schwer</label></div>'+examCats().map(c=>'<label class="exrow"><input type="checkbox" value="'+c.v+'" checked onchange="examSetupCheck()"> '+c.label+'</label>').join('');
   examSetupCheck();
   examSetup.style.display='flex';
 }
-function examSetupSel(){return Array.prototype.slice.call(document.querySelectorAll('#examCats input:checked')).map(i=>i.value);}
+function examSetupSel(){return Array.prototype.slice.call(document.querySelectorAll('#examCats input[type=checkbox]:checked')).map(i=>i.value);}
 function examSetupCheck(){let n=examSetupSel().length;examStartBtn.disabled=!n;examHint.textContent=n?'':'Wähle mindestens eine Kategorie.';}
-function examSetupAll(on){document.querySelectorAll('#examCats input').forEach(i=>{i.checked=on;});examSetupCheck();}
+function examSetupAll(on){document.querySelectorAll('#examCats input[type=checkbox]').forEach(i=>{i.checked=on;});examSetupCheck();}
 function examSetupClose(){examSetup.style.display='none';}
 function examStart(){
+  examDiff=((document.querySelector('#examCats input[name=exdiff]:checked')||{}).value==='easy')?'easy':'hard';
   let cats=examSetupSel();
   if(!cats.length)return;
   examSetup.style.display='none';
