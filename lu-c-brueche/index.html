@@ -572,7 +572,7 @@ const TOPIC=(function(){
       q='Erweitere '+x.a+'/'+x.b+' mit '+x.f+'. Wie heisst der neue Bruch?';t.answer=x.c+'/'+x.d;hint='';
       t.text='Erweitere '+x.a+'/'+x.b+' mit '+x.f;
     }
-    t.html='<div class="q">'+q+'</div><div class="eq">'+(type==='full'?frac(x.a,x.b)+' <span class="eqs">·</span> '+frac(x.f,x.f)+' <span class="eqs">=</span> <span class="eqs">?</span>':erwEq(x,type))+'</div><div class="hint">'+hint+'</div>';
+    t.html='<div class="q">'+q+'</div><div class="eq">'+(type==='full'?frac(x.a,x.b)+' <span class="eqs">=</span> '+frac('?','?'):erwEq(x,type))+'</div><div class="hint">'+hint+'</div>';
     return t;
   }
   function checkErweitern(raw,t){
