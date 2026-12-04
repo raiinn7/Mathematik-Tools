@@ -12,8 +12,8 @@ h1{font-size:26px;margin:4px 0 6px}
 .task{font-size:24px;margin:14px 0}
 .answer{width:100%;box-sizing:border-box;font-size:24px;text-align:center}
 .check{width:100%;margin:10px 0 0;padding:14px}
-#answer:not([style*="display: none"]) ~ .check{display:none}
-.keypad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.tk #answer:not([style*="display: none"]) ~ .check{display:none}
+.tk .keypad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
 #answer[style*="display: none"] ~ .keypad{display:none}
 .keypad button{font-size:22px;font-weight:bold;padding:0;height:48px;border-radius:10px;border:1px solid #b8c4cf;background:#f3f6f9;touch-action:manipulation}
 .keypad button:active{background:#dbe5ee}
@@ -35,9 +35,9 @@ h1{font-size:26px;margin:4px 0 6px}
 }
 /* ---- iPad / Tablet (Touch, breiter als 700px): eigene Zahlentasten statt Bildschirmtastatur, sonst Laptop-Ansicht ---- */
 @media (pointer:coarse) and (min-width:701px){
-.keypad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;max-width:520px}
+.tk .keypad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;max-width:520px}
 #answer[style*="display: none"] ~ .keypad{display:none}
-#answer:not([style*="display: none"]) ~ .check{display:none}
+.tk #answer:not([style*="display: none"]) ~ .check{display:none}
 .keypad button{font-size:28px;font-weight:bold;padding:0;height:64px;border-radius:12px;border:1px solid #b8c4cf;background:#f3f6f9;touch-action:manipulation}
 .keypad button:active{background:#dbe5ee}
 .keypad button.kok{grid-column:span 2;background:#4caf50;border-color:#3d8b40;color:#fff;font-size:24px}
@@ -1288,9 +1288,18 @@ if(TOPIC.options){
 /* Smartphone: eigene Zahlentasten (statt der Bildschirmtastatur) und einklappbare Achievements */
 (function(){
   const kp=document.getElementById('keypad');
-  const mq=window.matchMedia('(max-width:700px), (pointer:coarse)');   /* Smartphone und iPad */
-  function sync(){if(mq.matches)answer.setAttribute('inputmode','none');else answer.removeAttribute('inputmode');}
-  sync();if(mq.addEventListener)mq.addEventListener('change',sync);else mq.addListener(sync);
+  /* Zahlentasten nur auf reinen Touch-Geräten (Smartphone, iPad): Geräte mit Maus/Touchpad (auch Laptops mit Touchscreen oder schmalem Fenster) behalten die normale Tastatur.
+     Wird auf einem Touch-Gerät eine echte Taste gedrückt (iPad mit Tastatur), verschwinden die Zahlentasten. */
+  const mqT=window.matchMedia('(max-width:700px), (pointer:coarse)'),mqF=window.matchMedia('(any-pointer:fine)');
+  let hwkb=false;
+  function sync(){
+    const on=mqT.matches&&!mqF.matches&&!hwkb;
+    document.documentElement.classList.toggle('tk',on);
+    if(on)answer.setAttribute('inputmode','none');else answer.removeAttribute('inputmode');
+  }
+  sync();
+  [mqT,mqF].forEach(function(m){if(m.addEventListener)m.addEventListener('change',sync);else m.addListener(sync);});
+  document.addEventListener('keydown',function(e){if(!hwkb&&e.isTrusted&&e.key&&e.key.length===1&&!e.ctrlKey&&!e.metaKey){hwkb=true;sync();}});
   kp.addEventListener('mousedown',function(e){e.preventDefault();});   /* Fokus bleibt im Antwortfeld */
   kp.addEventListener('click',function(e){
     const b=e.target.closest('button[data-k]');if(!b)return;
