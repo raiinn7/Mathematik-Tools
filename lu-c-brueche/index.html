@@ -651,9 +651,19 @@ const TOPIC=(function(){
     let t={cat:sub?'subtrahieren':'addieren',level:l,sub:sub,g:g};
     return arithFinish(t,g.x,sub?'−':'+',g.y,g.rn,g.rd,l>=3);
   }
+  /* Hilfsbeispiel mit denselben Nennern (und gleicher Form: gemischte Zahl ja/nein) wie die Aufgabe, aber anderen Zählern */
+  function helpSameDen(t,genFn){
+    let a=t.g,same=null;
+    for(let i=0;i<4000;i++){
+      let g=genFn();
+      if(g.x.d!==a.x.d||g.y.d!==a.y.d||!g.x.w!==!a.x.w||!g.y.w!==!a.y.w)continue;
+      if(opt(g.x)===opt(a.x)&&opt(g.y)===opt(a.y)){same=same||g;continue;}
+      return g;
+    }
+    return same||genFn();
+  }
   function helpAddSub(t){
-    let g=HX?t.g:genAddSub(t.level,t.sub,{x:null,y:null});
-    for(let i=0;!HX&&i<50&&opt(g.x)+' '+opt(g.y)===t.text.replace(/ [+−] /,' ');i++)g=genAddSub(t.level,t.sub);
+    let g=HX?t.g:helpSameDen(t,function(){return genAddSub(t.level,t.sub);});
     let x=g.x,y=g.y,op=t.sub?'−':'+',word=t.sub?'subtrahierst':'addierst';
     let ix=imp(x),iy=imp(y),L=lcm(ix.d,iy.d),ax=ix.n*(L/ix.d),ay=iy.n*(L/iy.d);
     let h='<b>Hilfsbeispiel:</b><div class="helpcalc">'+opx(x)+' '+op+' '+opx(y)+'</div><div class="helpline">';
@@ -711,7 +721,7 @@ const TOPIC=(function(){
     return t;
   }
   function helpMulDiv(t){
-    let g=HX?t.g:genMulDiv(t.level,t.mtype,t.text);
+    let g=HX?t.g:helpSameDen(t,function(){return genMulDiv(t.level,t.mtype);});
     let x=g.x,y=g.y,h='<b>Hilfsbeispiel:</b><div class="helpcalc">'+opx2(x)+' '+g.op+' '+opx2(y)+'</div><div class="helpline">';
     let ix=imp(x),iy=imp(y);
     let gg=gcd(g.rn,g.rd);
