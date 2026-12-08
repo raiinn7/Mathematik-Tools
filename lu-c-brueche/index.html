@@ -56,7 +56,7 @@ h1{font-size:26px;margin:4px 0 6px}
      ╚══════════════════════════════════════════════════════════════════════╝ -->
 <script>
 /* =========================================================================
-   THEMA: Brüche Trainer – Brüche am Kuchen- und Quadratdiagramm ablesen und in Dezimalzahlen umwandeln
+   THEMA: Brüche Trainer – Bruchmodelle (Kreis, Quadrat, Strecke, Bruchstreifen, Bruchbild), Dezimalzahlen, kürzen, erweitern und rechnen
 
    Aufbau wie beim Komma- und Masseinheiten-Trainer: Nur dieser Block gehört zum Thema.
    Die ENGINE weiter unten (Oberfläche, Levels/XP, Cookies, Achievements, Zeitrennen, Speichern/Laden)
@@ -80,8 +80,8 @@ h1{font-size:26px;margin:4px 0 6px}
 const TOPIC=(function(){
 
   const CATS={
-    kuchen :{name:'Kuchen- und Quadratdiagramm',icon:'🍰'},
-    dezimal:{name:'Bruch → Dezimalzahl',icon:'🔢'},
+    kuchen :{name:'Bruchmodelle',icon:'🍰'},
+    dezimal:{name:'Bruch – Dezimalzahl – Prozent',icon:'🔢'},
     kuerzen:{name:'Brüche kürzen',icon:'✂️'},
     erweitern:{name:'Brüche erweitern',icon:'✖️'},
     addieren:{name:'Brüche addieren',icon:'➕'},
@@ -113,7 +113,8 @@ const TOPIC=(function(){
   const N=function(x){return '<span class="cn">'+x+'</span>';};   /* Nenner: rot */
   const Z=function(x){return '<span class="cz">'+x+'</span>';};   /* Zähler: grün */
 
-  /* ---------- Kategorie 1: Kuchendiagramm ----------
+  /* ---------- Kategorie 1: Bruchmodelle (früher Kuchen- und Quadratdiagramm) ----------
+     Darstellungen: Kreis, Quadrat, Strecke, Bruchstreifen (ab Level 2), Bruchbild (ab Level 3) – Verteilung siehe pickShape()
      Level 1: 1 Kuchen, nur Stammbrüche (Zähler 1) bis 1/6, ablesen
      Level 2: nur ablesen, Nenner bis 10, beliebiger Zähler (z. B. 3/8), Stücke verstreut gefärbt
      Level 3: wie Level 2; dazu "Färbe 3/8": je zur Hälfte ablesen und einfärben
@@ -130,37 +131,44 @@ const TOPIC=(function(){
     let s='<svg class="pie sqr'+(click?' click':'')+'" width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" role="img" aria-label="Quadratdiagramm">';
     for(let i=0;i<n;i++){
       const x=3+(i%g.c)*cw,y=3+Math.floor(i/g.c)*ch;
-      s+='<rect x="'+x.toFixed(2)+'" y="'+y.toFixed(2)+'" width="'+cw.toFixed(2)+'" height="'+ch.toFixed(2)+'" fill="'+(shaded[i]?'#f59e0b':'#ffffff')+'" stroke="#334155" stroke-width="2"'+(click?' data-p="'+pi+'" data-i="'+i+'"':'')+'/>';
+      s+='<rect x="'+x.toFixed(2)+'" y="'+y.toFixed(2)+'" width="'+cw.toFixed(2)+'" height="'+ch.toFixed(2)+'" fill="'+(shaded[i]?'#9ccc65':'#ffffff')+'" stroke="#37474f" stroke-width="2"'+(click?' data-p="'+pi+'" data-i="'+i+'"':'')+'/>';
     }
     return s+'</svg>';
   }
   /* Wortwahl für Quadrate (Kuchen → Quadrat) */
   function sq(str){
+    if(curShape==='strip')return str.replace(/Kuchen/g,'Streifen');
+    if(curShape==='line')return str.replace(/mehr als einen Kuchen/g,'mehr als eine Einheit').replace(/Ein ganzer Kuchen/g,'Eine ganze Einheit').replace(/ganzer Kuchen/g,'ganze Einheit').replace(/ganze Kuchen/g,'ganze Einheiten')
+      .replace(/jeden Kuchen/g,'jede Einheit').replace(/Jeder Kuchen/g,'Jede Einheit').replace(/jeder Kuchen/g,'jede Einheit').replace(/mehreren Kuchen/g,'mehreren Einheiten')
+      .replace(/Beide Kuchen/g,'Beide Einheiten').replace(/alle Kuchen/g,'alle Einheiten').replace(/Der Kuchen/g,'Die Einheit').replace(/den Kuchen/g,'die Einheit').replace(/Kuchen/g,'Einheit');
     if(curShape!=='square')return str;
     return str.replace(/mehr als einen Kuchen/g,'mehr als ein Quadrat').replace(/Ein ganzer Kuchen/g,'Ein ganzes Quadrat').replace(/jeden Kuchen/g,'jedes Quadrat').replace(/Jeder Kuchen/g,'Jedes Quadrat').replace(/jeder Kuchen/g,'jedes Quadrat')
       .replace(/Der Kuchen/g,'Das Quadrat').replace(/den Kuchen/g,'das Quadrat').replace(/Beide Kuchen/g,'Beide Quadrate').replace(/alle Kuchen/g,'alle Quadrate').replace(/Kuchen/g,'Quadrat');
   }
   function pieSvg(n,shaded,size,pi,click){
     if(curShape==='square')return squareSvg(n,shaded,size,pi,click);
+    if(curShape==='strip')return stripSvg(n,shaded,size,pi,click);
     const R=size/2-3,c=size/2;
     let s='<svg class="pie'+(click?' click':'')+'" width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" role="img" aria-label="Kuchendiagramm">';
     if(n===1){
-      s+='<circle cx="'+c+'" cy="'+c+'" r="'+R+'" fill="'+(shaded[0]?'#f59e0b':'#ffffff')+'" stroke="#334155" stroke-width="2"'+(click?' data-p="'+pi+'" data-i="0"':'')+'/>';
+      s+='<circle cx="'+c+'" cy="'+c+'" r="'+R+'" fill="'+(shaded[0]?'#9ccc65':'#ffffff')+'" stroke="#37474f" stroke-width="2"'+(click?' data-p="'+pi+'" data-i="0"':'')+'/>';
     }else for(let i=0;i<n;i++){
       const a0=-Math.PI/2+2*Math.PI*i/n,a1=-Math.PI/2+2*Math.PI*(i+1)/n;
       const x0=c+R*Math.cos(a0),y0=c+R*Math.sin(a0),x1=c+R*Math.cos(a1),y1=c+R*Math.sin(a1);
-      s+='<path d="M'+c+' '+c+' L'+x0.toFixed(2)+' '+y0.toFixed(2)+' A'+R+' '+R+' 0 0 1 '+x1.toFixed(2)+' '+y1.toFixed(2)+' Z" fill="'+(shaded[i]?'#f59e0b':'#ffffff')+'" stroke="#334155" stroke-width="2" stroke-linejoin="round"'+(click?' data-p="'+pi+'" data-i="'+i+'"':'')+'/>';
+      s+='<path d="M'+c+' '+c+' L'+x0.toFixed(2)+' '+y0.toFixed(2)+' A'+R+' '+R+' 0 0 1 '+x1.toFixed(2)+' '+y1.toFixed(2)+' Z" fill="'+(shaded[i]?'#9ccc65':'#ffffff')+'" stroke="#37474f" stroke-width="2" stroke-linejoin="round"'+(click?' data-p="'+pi+'" data-i="'+i+'"':'')+'/>';
     }
     return s+'</svg>';
   }
   function shading(n,k,scattered){
     let sh=new Array(n).fill(false);
+    if(curShape==='strip'||curShape==='line'){for(let i=0;i<k;i++)sh[i]=true;return sh;}   /* Strecke und Bruchstreifen: gefärbt wird immer von links */
     if(scattered){shuffle([...Array(n).keys()]).slice(0,k).forEach(i=>{sh[i]=true;});}
     else{let off=ri(0,n-1);for(let i=0;i<k;i++)sh[(off+i)%n]=true;}
     return sh;
   }
   function piesHtml(list,size){   /* feste Bilder: list = [{n,k,scattered,full}] */
-    return '<div class="pies">'+list.map(p=>pieSvg(p.n,p.full?new Array(p.n).fill(true):shading(p.n,p.k,p.scattered),size,0,false)).join('')+'</div>';
+    if(curShape==='line')return '<div class="pies">'+lineSvg(list.map(p=>p.full?new Array(p.n).fill(true):shading(p.n,p.k,p.scattered)),list[0].n,size,false)+'</div>';
+    return '<div class="pies'+(curShape==='strip'?' stk':'')+'">'+list.map(p=>pieSvg(p.n,p.full?new Array(p.n).fill(true):shading(p.n,p.k,p.scattered),size,0,false)).join('')+'</div>';
   }
   const HINT_READ_1='';
   const HINT_READ_2='';
@@ -174,17 +182,159 @@ const TOPIC=(function(){
   function pickMode(l){
     if(l<=1)return 'read';
     if(l===2)return pick(['read','colour']);
-    if(l===3)return pick(['read','colour','draw','draw']);
-    return pick(['read','read','colour','draw','draw']);
+    return pick(['read','read','colour','colour','draw']);   /* Level 4 und 5: ablesen 40 %, einfärben 40 %, selbst einteilen 20 % */
   }
   function qFrac(num,den){return '<span class="qf">'+frac(num,den)+'</span>';}
 
+
+  /* ---------- Bruchmodelle: Verteilung der Darstellungen ----------
+     Level 1: Kreis / Quadrat (je 50 %)
+     Level 2: Kreis 30 %, Quadrat 30 %, Strecke 20 %, Bruchstreifen 20 %
+     ab Level 3: Kreis 25 %, Quadrat 25 %, Strecke 20 %, Bruchstreifen 20 %, Bruchbild 10 % */
+  function pickShape(l){
+    if(l<=0)return Math.random()<0.5?'pie':'square';
+    let w=(l===1)?[['pie',30],['square',30],['line',20],['strip',20]]:[['pie',25],['square',25],['line',20],['strip',20],['image',10]];
+    let r=Math.random()*100,a=0;
+    for(let i=0;i<w.length;i++){a+=w[i][1];if(r<a)return w[i][0];}
+    return 'pie';
+  }
+  /* Bruchstreifen: ein Rechteck, in n gleich grosse Stücke geteilt, darunter 0 und 1 */
+  function stripSvg(n,shaded,size,pi,click){
+    const M=14,W=Math.round(size*1.6),H=44,cw=W/n;
+    let s='<svg class="pie sqr strp'+(click?' click':'')+'" width="'+(W+2*M)+'" height="'+(H+30)+'" viewBox="0 0 '+(W+2*M)+' '+(H+30)+'" role="img" aria-label="Bruchstreifen">';
+    for(let i=0;i<n;i++){
+      s+='<rect x="'+(M+i*cw).toFixed(2)+'" y="4" width="'+cw.toFixed(2)+'" height="'+H+'" fill="'+(shaded[i]?'#9ccc65':'#ffffff')+'" stroke="#37474f" stroke-width="2"'+(click?' data-p="'+pi+'" data-i="'+i+'"':'')+'/>';
+    }
+    s+='<text x="'+M+'" y="'+(H+24)+'" font-size="18" text-anchor="middle" fill="#37474f">0</text><text x="'+(M+W)+'" y="'+(H+24)+'" font-size="18" text-anchor="middle" fill="#37474f">1</text>';
+    return s+'</svg>';
+  }
+  /* Streckenmodell: Zahlenstrecke von 0 bis U (U = Anzahl Einheiten), jede Einheit in n Teile geteilt; gefärbt wird vom Streckenanfang her */
+  function lineSvg(arrs,n,size,click){
+    const U=arrs.length,M=16,W=Math.min(430,300+(U-1)*65),L=W/U,H=78;
+    let s='<svg class="pie sqr lin'+(click?' click':'')+'" width="'+(W+2*M)+'" height="'+H+'" viewBox="0 0 '+(W+2*M)+' '+H+'" role="img" aria-label="Streckenmodell">';
+    for(let u=0;u<U;u++)for(let i=0;i<n;i++){
+      const x=M+u*L+i*L/n;
+      s+='<rect x="'+x.toFixed(2)+'" y="20" width="'+(L/n).toFixed(2)+'" height="20" fill="'+(arrs[u][i]?'#9ccc65':(click?'transparent':'none'))+'" stroke="none"'+(click?' data-p="'+u+'" data-i="'+i+'"':'')+'/>';
+    }
+    s+='<line x1="'+M+'" y1="30" x2="'+(M+W)+'" y2="30" stroke="#37474f" stroke-width="2.5" pointer-events="none"/>';
+    for(let u=0;u<U;u++)for(let i=0;i<=n;i++){
+      if(i===n&&u<U-1)continue;
+      const x=M+u*L+i*L/n,big=(i===0||i===n);
+      s+='<line x1="'+x.toFixed(2)+'" y1="'+(big?14:21)+'" x2="'+x.toFixed(2)+'" y2="'+(big?46:39)+'" stroke="#37474f" stroke-width="2" pointer-events="none"/>';
+    }
+    for(let u=0;u<=U;u++)s+='<text x="'+(M+u*L).toFixed(2)+'" y="68" font-size="18" text-anchor="middle" fill="#37474f" pointer-events="none">'+u+'</text>';
+    return s+'</svg>';
+  }
+
+  /* ---------- Bruchbild: farbige Flächen (Rechtecke und Dreiecke) im Quadrat ---------- */
+  const BILD_COL=[
+    {n:'grün',f:'#c9dc9b',s:'#7f9a3f'},{n:'blau',f:'#a9d3ee',s:'#3f86b8'},
+    {n:'orange',f:'#f5b394',s:'#d2693a'},{n:'gelb',f:'#fbeaa0',s:'#c9a62c'},{n:'rosa',f:'#f3b6cf',s:'#c05a8a'}
+  ];
+  function genBild(l,nregFix,noTri){
+    for(let tries=0;tries<800;tries++){
+      const g=pick(l<=2?[4,5,6]:[4,5,6,8]);
+      const nreg=nregFix||ri(2,l<=2?3:4);
+      const occ=[];for(let i=0;i<g;i++)occ.push(new Array(g).fill(false));
+      const cols=shuffle(BILD_COL).slice(0,nreg),regs=[];
+      let ok=true;
+      for(let r=0;r<nreg&&ok;r++){
+        let placed=false;
+        for(let a=0;a<80&&!placed;a++){
+          const w=ri(1,g-2),h=ri(1,g-2);
+          if(w*h<2||w*h>g*g/2)continue;
+          const tri=(l>=3&&!noTri&&(w*h)%2===0&&Math.random()<0.4);   /* Dreieck nur, wenn die halbe Fläche eine ganze Zahl von Feldern ist (Zähler ganzzahlig) */
+          const x=ri(0,g-w),y=ri(0,g-h);
+          let free=true;
+          for(let i=y;i<y+h&&free;i++)for(let j=x;j<x+w;j++)if(occ[i][j]){free=false;break;}
+          if(!free)continue;
+          for(let i=y;i<y+h;i++)for(let j=x;j<x+w;j++)occ[i][j]=true;
+          regs.push({x:x,y:y,w:w,h:h,tri:tri,corner:ri(0,3),col:cols[r],half:tri?w*h:2*w*h});   /* half = Fläche in halben Feldern */
+          placed=true;
+        }
+        if(!placed)ok=false;
+      }
+      if(ok)return {g:g,regs:regs};
+    }
+    return {g:4,regs:[{x:0,y:0,w:2,h:2,tri:false,corner:0,col:BILD_COL[0],half:8},{x:2,y:2,w:2,h:1,tri:false,corner:0,col:BILD_COL[1],half:4}]};
+  }
+  function bildSvg(b,size){
+    const g=b.g,c=size/g,M=3,S=size+2*M;
+    let s='<svg class="bildsvg" width="'+S+'" height="'+S+'" viewBox="0 0 '+S+' '+S+'" role="img" aria-label="Bruchbild">';
+    s+='<rect x="'+M+'" y="'+M+'" width="'+size+'" height="'+size+'" fill="#ffffff"/>';
+    b.regs.forEach(function(r){
+      const x=M+r.x*c,y=M+r.y*c,w=r.w*c,h=r.h*c;
+      if(!r.tri)s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+r.col.f+'" stroke="'+r.col.s+'" stroke-width="2"/>';
+      else{
+        const P=[[[0,0],[w,0],[0,h]],[[w,0],[0,0],[w,h]],[[w,h],[w,0],[0,h]],[[0,h],[0,0],[w,h]]][r.corner];
+        s+='<polygon points="'+P.map(function(p){return (x+p[0]).toFixed(1)+','+(y+p[1]).toFixed(1);}).join(' ')+'" fill="'+r.col.f+'" stroke="'+r.col.s+'" stroke-width="2" stroke-linejoin="round"/>';
+      }
+    });
+    for(let i=1;i<g;i++){
+      s+='<line x1="'+(M+i*c)+'" y1="'+M+'" x2="'+(M+i*c)+'" y2="'+(M+size)+'" stroke="#94a3b8" stroke-width="1" opacity="0.7"/>';
+      s+='<line x1="'+M+'" y1="'+(M+i*c)+'" x2="'+(M+size)+'" y2="'+(M+i*c)+'" stroke="#94a3b8" stroke-width="1" opacity="0.7"/>';
+    }
+    s+='<rect x="'+M+'" y="'+M+'" width="'+size+'" height="'+size+'" fill="none" stroke="#37474f" stroke-width="3"/>';
+    return s+'</svg>';
+  }
+  function bildFrac(b,r){   /* Bruch der Fläche am ganzen Quadrat: half / (2·g²), gekürzt */
+    const d=2*b.g*b.g,k=gcd(r.half,d);return {num:r.half/k,den:d/k};
+  }
+  function taskBild(l){
+    const b=genBild(l);
+    let t={cat:'kuchen',level:l,mode:'bild',kind:'bild',shape:'image',interactive:true,noInput:true,bild:b,vals:b.regs.map(function(){return '';})};
+    t.answer=b.regs.map(function(r){const f=bildFrac(b,r);return r.col.n+': '+f.num+'/'+f.den;}).join(', ');
+    t.text='Bruchbild '+b.g+' '+b.regs.map(function(r){return r.x+','+r.y+','+r.w+','+r.h+(r.tri?'t'+r.corner:'');}).join(';');
+    t.html='<div class="q">Welchen Bruchteil des ganzen Quadrats nimmt jede Farbe ein?</div>'
+      +'<div class="bild">'+bildSvg(b,240)+'<div class="bildin"></div></div>'
+      +'<div class="hint">Schreibe zu jeder Farbe einen Bruch, z. B. 3/16. Du darfst kürzen, musst aber nicht.</div>';
+    return t;
+  }
+  function mountBild(el,t){
+    const box=el.querySelector('.bildin');if(!box)return;
+    box.innerHTML=t.bild.regs.map(function(r,i){
+      return '<label class="bi"><span class="sw" style="background:'+r.col.f+';border-color:'+r.col.s+'"></span> '+r.col.n+': <input class="bfi" data-i="'+i+'" autocomplete="off" size="8" aria-label="Bruch '+r.col.n+'"></label>';
+    }).join('');
+    box.addEventListener('input',function(e){
+      const i=e.target.getAttribute('data-i');if(i===null)return;
+      t.vals[+i]=e.target.value;
+    });
+    const f=box.querySelector('input');
+    if(f&&!document.documentElement.classList.contains('tk'))setTimeout(function(){f.focus();},0);
+  }
+  function bildWrong(t){   /* Farben, deren Bruch noch nicht stimmt */
+    const b=t.bild,d=2*b.g*b.g;
+    return b.regs.filter(function(r,i){
+      const f=parseFraction(t.vals[i]||'');
+      return !(f&&f.den>0&&f.num*d===r.half*f.den);
+    }).map(function(r){return r.col.n;});
+  }
+  function helpBild(t){
+    let b=t.bild;
+    if(!HX){
+      const hasTri=b.regs.some(function(r){return r.tri;});
+      b=genBild(Math.min(t.level,3),2,!hasTri);
+    }
+    const G=b.g*b.g;
+    let h='<b>Hilfsbeispiel:</b><div class="bild">'+bildSvg(b,150)+'</div><div class="helpline">'
+      +'Das ganze Quadrat hat '+b.g+' · '+b.g+' = '+N(G)+' Felder (das ist der <b>Nenner</b>).<br>';
+    b.regs.forEach(function(r){
+      const A=r.w*r.h,f=bildFrac(b,r);
+      h+='<span class="sw" style="background:'+r.col.f+';border-color:'+r.col.s+'"></span> <b>'+r.col.n+'</b>: ';
+      if(!r.tri)h+=r.w+' · '+r.h+' = '+Z(A)+' Felder → <span class="hc">'+frac(Z(A),N(G))+'</span>';
+      else h+='Rechteck '+r.w+' · '+r.h+' = '+A+' Felder, das Dreieck ist die <b>Hälfte</b> davon: '+Z(A/2)+' Felder → <span class="hc">'+frac(Z(A/2),N(G))+'</span>';
+      if(f.den!==G||f.num!==(r.tri?A/2:A))h+=' = <span class="hc">'+frac(Z(f.num),N(f.den))+'</span> (gekürzt)';
+      h+='<br>';
+    });
+    return h+'</div>';
+  }
+
   function taskKuchen(l){
-    curShape=Math.random()<0.5?'pie':'square';
+    curShape=pickShape(l);
+    if(curShape==='image')return taskBild(l);
     let t={cat:'kuchen',level:l,mode:pickMode(l),shape:curShape};
     /* Level 5: Bei 75 % der Zeichnen-Aufgaben ist der Kuchen schon eingeteilt, und zwar feiner (erweitert, z. B. 4/3 auf Sechstel oder Neuntel): dann nur einfärben */
     let forceExt=false;
-    if(l===4&&t.mode==='draw'&&Math.random()<0.75){t.mode='colour';forceExt=true;}
     if(t.mode==='read'){
       let q='<div class="q">Welcher Bruchteil ist gefärbt?</div>';
       if(l===0){
@@ -195,7 +345,7 @@ const TOPIC=(function(){
         let n=ri(2,10),k=rareTop(1,n);   /* der ganze Kuchen (n/n) kommt nur selten vor */
         t.kind='single';t.n=n;t.k=k;t.num=k;t.den=n;
         t.html=q+piesHtml([{n:n,k:k,scattered:l>=1}],180);
-      }else if(Math.random()<0.5){
+      }else if(curShape==='line'||Math.random()<0.5){
         let n=pick([2,3,4,5,6,8,10]),f=ri(1,2),k=ri(1,n-1);
         let list=[];for(let i=0;i<f;i++)list.push({n:n,full:true});list.push({n:n,k:k,scattered:true});
         t.kind='mixed';t.n=n;t.k=k;t.f=f;t.num=f*n+k;t.den=n;
@@ -210,21 +360,21 @@ const TOPIC=(function(){
       /* Aufgaben zum Anklicken: einfärben (Kuchen schon geteilt) oder selbst einteilen + einfärben */
       let multi=(l===4);
       let n,pies,num;
-      let wantExt=(t.mode==='colour'&&(forceExt||Math.random()<0.5));   /* jede zweite Einfärb-Aufgabe: feiner eingeteilter Kuchen (Nenner dann klein genug, max. 12 Stücke) */
+      let wantExt=(t.mode==='colour'&&Math.random()<(l>=3?0.75:0.5));   /* ab Level 4: bei 75 % der Einfärb-Aufgaben ist feiner eingeteilt (z. B. 2/6 auf Zwölftel) */   /* jede zweite Einfärb-Aufgabe: feiner eingeteilter Kuchen (Nenner dann klein genug, max. 12 Stücke) */
       if(multi){pies=ri(2,3);n=ri(2,wantExt?6:8);num=rareTop((pies-1)*n+1,pies*n);}
       else{pies=1;n=ri(2,wantExt?6:10);num=rareTop(1,n);}
       t.interactive=true;t.noInput=true;t.pies=pies;t.n=n;t.num=num;t.den=n;
       t.size=pies===1?190:(pies===2?150:125);
       /* Einfärben: bei jeder zweiten Aufgabe ist der Kuchen feiner eingeteilt (z. B. 1/3 auf Sechstel/Neuntel); gefärbt werden gleich viele Stücke wie bei erweitertem Bruch */
       t.ext=1;
-      if(wantExt)t.ext=pick([2,3].filter(f=>n*f<=12));
+      if(wantExt)t.ext=pick([2,3,4,5,6].filter(f=>n*f<=12));
       let startN=(t.mode==='draw')?1:n*t.ext;
       t.state={n:startN,sh:[...Array(pies)].map(()=>new Array(startN).fill(false))};
       let q=(t.mode==='colour')
-        ?'<div class="q">Färbe '+qFrac(num,n)+(pies>1?' (alle Kuchen zusammen)':'')+'</div>'
-        :'<div class="q">Zeichne '+qFrac(num,n)+(pies>1?' (alle Kuchen zusammen)':'')+'</div>';
+        ?'<div class="q">Färbe '+qFrac(num,n)+'</div>'
+        :'<div class="q">Zeichne '+qFrac(num,n)+'</div>';
       let ctl=(t.mode==='draw')?'<div class="ctl">Jeder Kuchen in <button type="button" class="pm" data-d="-1" aria-label="weniger Stücke">−</button> <span class="cnt">1</span> <button type="button" class="pm" data-d="1" aria-label="mehr Stücke">+</button> Stücke teilen</div>':'';
-      t.html=q+'<div class="pies"></div>'+ctl+'<div class="hint">'+(t.mode==='draw'?HINT_DRAW:HINT_COLOUR)+'</div>';
+      t.html=q+'<div class="pies'+(curShape==='strip'?' stk':'')+'"></div>'+ctl+'<div class="hint">'+(t.mode==='draw'?HINT_DRAW:HINT_COLOUR)+'</div>';
       t.text=(t.mode==='colour'?'Färbe ':'Zeichne ')+num+'/'+n;
     }
     t.html=sq(t.html);
@@ -234,17 +384,37 @@ const TOPIC=(function(){
 
   /* Anklickbare Kuchen: Klick auf ein Stück färbt es bzw. macht es wieder weiss; − / + teilt den Kuchen neu ein */
   function mount(el,t){
+    if(t.kind==='dez3'){mountDez3(el,t);return;}
     curShape=t.shape||'pie';
+    if(t.kind==='bild'){mountBild(el,t);return;}
     let st=t.state,box=el.querySelector('.pies'),cnt=el.querySelector('.cnt');
     function redraw(){
-      box.innerHTML=st.sh.map((sh,pi)=>pieSvg(st.n,sh,t.size,pi,true)).join('');
+      box.innerHTML=(curShape==='line')?lineSvg(st.sh,st.n,t.size,true):st.sh.map((sh,pi)=>pieSvg(st.n,sh,t.size,pi,true)).join('');
       if(cnt)cnt.textContent=st.n;
     }
-    box.addEventListener('click',function(e){
-      let p=e.target.closest('[data-i]');if(!p)return;
+    /* Klick auf ein Stück färbt es bzw. macht es wieder weiss; Maus (Finger) gedrückt halten und über weitere Stücke ziehen färbt bzw. löscht sie ebenfalls */
+    let dragVal=null;
+    function paint(p){
+      if(!p)return;
       let pi=+p.getAttribute('data-p'),i=+p.getAttribute('data-i');
-      st.sh[pi][i]=!st.sh[pi][i];redraw();
+      if(st.sh[pi][i]===dragVal)return;
+      st.sh[pi][i]=dragVal;
+      p.setAttribute('fill',dragVal?'#9ccc65':(curShape==='line'?'transparent':'#ffffff'));
+    }
+    box.addEventListener('pointerdown',function(e){
+      if(e.pointerType==='mouse'&&e.button!==0)return;
+      let p=e.target.closest('[data-i]');if(!p)return;
+      e.preventDefault();
+      dragVal=!st.sh[+p.getAttribute('data-p')][+p.getAttribute('data-i')];
+      paint(p);
     });
+    box.addEventListener('pointermove',function(e){
+      if(dragVal===null)return;
+      let el=document.elementFromPoint(e.clientX,e.clientY);
+      paint(el&&el.closest?el.closest('#task [data-i]'):null);
+    });
+    const endDrag=function(){dragVal=null;};
+    window.addEventListener('pointerup',endDrag);window.addEventListener('pointercancel',endDrag);
     el.querySelectorAll('.pm').forEach(function(b){
       b.addEventListener('click',function(){
         let n=Math.max(1,Math.min(12,st.n+(+b.getAttribute('data-d'))));
@@ -310,6 +480,7 @@ const TOPIC=(function(){
     return sq(helpKuchenInner(t));
   }
   function helpKuchenInner(t){
+    if(t.kind==='bild')return helpBild(t);
     if(t.interactive)return helpPieTask(t);
     let n=t.n,h='';
     if(t.kind==='single'){
@@ -334,14 +505,15 @@ const TOPIC=(function(){
     return h;
   }
 
-  /* ---------- Kategorie 2: Bruch → Dezimalzahl ----------
+  /* ---------- Kategorie 2: Bruch – Dezimalzahl – Prozent (früher: Bruch → Dezimalzahl) ----------
+     (die Aufgaben der alten Fassung, taskDezimal / taskDezRev, werden nicht mehr gestellt – siehe taskDez3)
      Level 1: nur Zehntel (1/10 bis 9/10)
      Level 2: Zehntel und Stammbrüche 1/2, 1/4, 1/5, 1/8
      Level 3: Nenner 2, 4, 5, 8, 10 mit beliebigem Zähler bis zum ganzen (z. B. 3/4, 4/4, 8/8)
      Level 4: unechte Brüche bis 3 Ganze (z. B. 12/4, 17/8)
      Ab Level 3: die Hälfte der Aufgaben umgekehrt (Dezimalzahl gegeben, Bruch eintippen)
      Level 5: nur die wichtigen Brüche 1/20, 1/25, 1/50 (nur Zähler 1) und Hundertstel mit beliebigem Zähler (z. B. 37/100) */
-  const DEN=[[10,10,10,100,1000],[10,2,4,5,8,100,1000],[2,4,5,8,10,100,1000],[2,4,5,8,10,100,1000],[20,25,50,100,100,1000]];
+  const DEN=[[10,10,100],[10,2,4,5,8,100,1000],[2,4,5,8,10,100,1000],[2,4,5,8,10,100,1000],[20,25,50,100,100,1000]];
 
   function pow10for(d){   /* kleinste Zehnerpotenz 10^m, die durch d teilbar ist (d hat nur die Teiler 2 und 5) */
     let m=0,p=1;while(p%d!==0){p*=10;m++;if(m>12)return null;}
@@ -376,7 +548,7 @@ const TOPIC=(function(){
   function dezNumbers(l,d,form,avoidK){
     let k,w=0;
     for(let tries=0;tries<500;tries++){
-      if(l===0)k=(d===10)?ri(1,9):1;                       /* Zehntel, dazu 1/100 und 1/1000 */
+      if(l===0)k=(d===10)?ri(1,9):ri(1,99);                       /* Zehntel, dazu 1/100 und 1/1000 */
       else if(l===1)k=(d===10)?ri(1,9):(d>=100?kMix(d-1):1);   /* Zehntel, Stammbruch, Hundertstel/Tausendstel */
       else if(l===2)k=kMix(d);                              /* bis zum ganzen Bruch (d/d), meist keine Stammbrüche */
       else if(l===4)k=kMix(d-1);                            /* 3/20, 7/25, 13/50, 37/100 … */
@@ -419,6 +591,150 @@ const TOPIC=(function(){
     t.html='<div class="q">Schreibe als Dezimalzahl</div><div class="eq">'+(form==='mixed'?mixed(x.w,x.k,d):frac(x.k,d))+' <span class="eqs">=</span> <span class="eqs">?</span></div>';
     return t;
   }
+
+  /* ---------- Kategorie 2: Bruch – Dezimalzahl – Prozent ----------
+     Eine der drei Schreibweisen ist gegeben, die anderen zwei sind einzugeben (wie im Dezimalzahl-Trainer, Level 3).
+     Level 1–2: Bruch gegeben (→ Dezimalzahl und Prozent); ab Level 3: je ca. ein Drittel Bruch / Dezimalzahl / Prozent gegeben
+     Zahlen wie bisher: Level 1 Zehntel (+1/100, 1/1000) · Level 2 Zehntel, 1/2, 1/4, 1/5, 1/8 … · Level 3 Nenner 2, 4, 5, 8, 10 … · Level 4 unechte Brüche · Level 5 Nenner 20, 25, 50, 100.
+     Gegebene Dezimalzahl/Prozent: immer unter 1 (Prozent nur ganze Zahlen); beim Bruch müssen Schüler nicht kürzen. */
+  function dezPct(k,d){return decimalString(k*100,d);}   /* Prozent als normalisierter String, z. B. "12.5" */
+  function showNum(s){return String(s).replace('.',',');}
+  /* Level 5: Prozente bis 200 % und bis 0,1 % (Tausendstel); scn: 'small' | 'over' | 'prop' */
+  function genK5(scn,d,avoid){
+    let k;
+    for(let i=0;i<200;i++){
+      if(scn==='small')k=ri(1,9);
+      else if(scn==='over')k=ri(d+1,2*d);
+      else k=kMix(d-1);
+      if(k!==avoid)break;
+    }
+    return k;
+  }
+  function pickScn5(){let r=Math.random();return r<0.3?'small':(r<0.65?'over':'prop');}
+  function taskDez3(l){
+    let given='fr';
+    if(l>=2){let r=Math.random();given=r<0.34?'fr':(r<0.67?'dec':'pct');}
+    let d,k,form='proper',scn=null;
+    if(l===4){
+      scn=pickScn5();
+      d=scn==='small'?1000:pick([20,25,50,100,20,25,50]);
+      k=genK5(scn,d);form=(k>d)?'improper':'proper';
+      if(given!=='fr'&&k%d===0)k=genK5(scn,d,k);
+    }
+    else for(let tries=0;tries<500;tries++){
+      d=pick(DEN[l]);
+      if(given==='fr'){form=dezForm(l);let x=dezNumbers(l,d,form);k=x.k+x.w*d;if(form==='mixed')form='improper';}
+      else{k=revNumbers(l,d).k;form='proper';if(given==='pct'&&(k*100)%d!==0)continue;}
+      break;
+    }
+    if(l<4&&given==='pct'&&(k*100)%d!==0){given='dec';}
+    let dec=decimalString(k,d),pct=dezPct(k,d);
+    let ext100=(given==='fr'&&l<=2&&d!==100&&100%d===0);
+    let t={cat:'dezimal',kind:'dez3',ext100:ext100,scn:scn,level:l,given:given,d:d,k:k,w:0,form:form,num:k,den:d,interactive:true,noInput:true,vals:{}};
+    let rg=(l>=3)?gcd(k,d):1;
+    t.answer=[given==='fr'?null:'Bruch '+(k/rg)+'/'+(d/rg),given==='dec'?null:'Dezimalzahl '+showNum(dec),given==='pct'?null:'Prozent '+showNum(pct)+' %'].filter(Boolean).join('; ');
+    const ph=function(key,w){return '<span class="dph" data-k="'+key+'">'+(key==='fr'?frac('?','?'):'<span class="dpq">?</span>')+'</span>';};
+    const col=function(lab,inner){return '<div class="dpc"><div class="dpt">'+lab+'</div>'+inner+'</div>';};
+    let a=col('Bruch',given==='fr'?'<span class="dpg">'+frac(k,d)+'</span>':ph('fr'));
+    let b=col('Dezimalzahl',given==='dec'?'<span class="dpg">'+showNum(dec)+'</span>':ph('dec'));
+    let c=col('Prozent',given==='pct'?'<span class="dpg">'+showNum(pct)+' %</span>':'<span class="dpr">'+ph('pct')+'<span class="dpu">%</span></span>');
+    t.text=(given==='fr'?k+'/'+d:(given==='dec'?showNum(dec):showNum(pct)+' %'))+' als Bruch, Dezimalzahl und Prozent';
+    t.html='<div class="q">Schreibe den Anteil auf drei Arten.</div>'
+      +(ext100?'<div class="dpx"><div class="dpt2">Erweitere auf Hundertstel <span class="dpopt">(freiwillig)</span></div><div class="dpg2">'
+        +'<div class="arc arct"><span class="arcin">·<input class="dpi dpn dpo dpm" data-k="m1" inputmode="numeric" autocomplete="off" aria-label="Mal"></span></div>'
+        +'<span class="dpfl">'+frac(k,d)+'</span><span class="dpe2">=</span><span class="dph dpfr" data-k="h100"></span>'
+        +'<div class="arc arcb"><span class="arcin">·<input class="dpi dpn dpo dpm" data-k="m2" inputmode="numeric" autocomplete="off" aria-label="Mal"></span></div></div></div>':'')
+      +'<div class="dpl">'+a+'<span class="dpe">=</span>'+b+'<span class="dpe">=</span>'+c+'</div>'
+      +'<div class="hint">'+(given==='fr'?'':(l>=3?'Kürze den Bruch so weit wie möglich. ':'Beim Bruch musst du nicht kürzen. '))+'Dezimalzahl und Prozent kannst du mit Komma oder Punkt schreiben.</div>';
+    return t;
+  }
+  function mountDez3(el,t){
+    t.el=el;
+    el.querySelectorAll('.dph').forEach(function(sp){
+      let key=sp.getAttribute('data-k'),h;
+      if(key==='fr')h='<span class="dpf" data-part="fr"><input class="dpi dpn" data-k="fn" inputmode="numeric" autocomplete="off" aria-label="Zähler"><span class="dpl2"></span><input class="dpi dpn" data-k="fd" inputmode="numeric" autocomplete="off" aria-label="Nenner"></span>';
+      else if(key==='h100')h='<span class="dpf" data-part="h"><input class="dpi dpn dpo" data-k="hn" inputmode="numeric" autocomplete="off" aria-label="Zähler"><span class="dpl2"></span><span class="dp100">100</span></span>';
+      else h='<input class="dpi" data-k="'+key+'" data-part="'+key+'" inputmode="decimal" autocomplete="off" aria-label="'+(key==='dec'?'Dezimalzahl':'Prozent')+'">';
+      sp.outerHTML=h;
+    });
+    el.querySelectorAll('input.dpi').forEach(function(inp){
+      inp.addEventListener('input',function(){
+        if(inp.classList.contains('dpn'))inp.value=inp.value.replace(/\D/g,'').slice(0,6);
+        t.vals[inp.getAttribute('data-k')]=inp.value;
+        let p=inp.closest('[data-part]');if(p)p.classList.remove('bad');inp.classList.remove('bad');inp.classList.remove('ok');
+      });
+      inp.addEventListener('keydown',function(e){
+        let k=inp.getAttribute('data-k'),o=null;
+        if(k==='fn'&&e.key==='ArrowDown')o=inp.parentNode.querySelector('[data-k="fd"]');
+        if(k==='fd'&&e.key==='ArrowUp')o=inp.parentNode.querySelector('[data-k="fn"]');
+        if(o){o.focus();e.preventDefault();}
+      });
+    });
+    let f=el.querySelector('input.dpi:not(.dpo)');
+    if(f&&!document.documentElement.classList.contains('tk'))setTimeout(function(){f.focus();},0);
+  }
+  function dez3Parts(t){return ['fr','dec','pct'].filter(function(k){return k!==t.given;});}
+  function dez3Ok(t,k){
+    let v=t.vals,d=t.d;
+    const num=function(x,exp){if(x===undefined)return false;let s=normalizeInput(String(x).replace('%',''));return s!==null&&s===exp;};
+    if(k==='fr'){let a=v.fn,b=v.fd;if(!/^\d+$/.test(a||'')||!/^\d+$/.test(b||''))return false;return +b>0&&(+a)*d===t.k*(+b)&&(t.level<3||t.given==='fr'||gcd(+a,+b)===1);}
+    if(k==='dec')return num(v.dec,decimalString(t.k,d));
+    return num(v.pct,dezPct(t.k,d));
+  }
+  function dez3Wrong(t){return dez3Parts(t).filter(function(k){return !dez3Ok(t,k);});}
+  function dez3Check(t){
+    let bad=dez3Wrong(t);
+    if(t.el&&t.el.querySelectorAll){
+      dez3Parts(t).forEach(function(k){
+        t.el.querySelectorAll((k==='fr')?'[data-part="fr"] input':'input[data-k="'+k+'"]').forEach(function(i){let b=bad.indexOf(k)>=0;i.classList.toggle('bad',b);i.classList.toggle('ok',!b);});
+      });
+    }
+    if(t.ext100&&t.el&&t.el.querySelectorAll){   /* freiwillige Hilfsfelder: nur Rückmeldung, zählen nicht */
+      t.el.querySelectorAll('input.dpo').forEach(function(i){
+        let key=i.getAttribute('data-k'),val=i.value.trim();
+        if(!val){i.classList.remove('ok','bad');return;}
+        let good=/^\d+$/.test(val)&&(key==='hn'?(+val)*t.d===t.k*100:(+val)*t.d===100);
+        i.classList.toggle('ok',good);i.classList.toggle('bad',!good);
+      });
+    }
+    return bad.length===0;
+  }
+  const DEZ3_NAME={h:'Erweitern auf Hundertstel',fr:'Bruch',dec:'Dezimalzahl',pct:'Prozent'};
+  function helpDez3(t){
+    let d=t.d,k;
+    if(HX)k=t.k;
+    else if(t.level===4){k=genK5(t.scn,d,t.k);if(t.given!=='fr'&&k%d===0)k=t.k;if(k===t.k&&d>2)k=(t.k%(d-1))+1;}
+    else{
+      k=t.k;
+      for(let i=0;i<200&&k===t.k;i++){
+        k=(t.given==='fr'&&t.form==='improper')?dezNumbers(t.level,d,'improper',t.k).k:revNumbers(t.level,d,t.k).k;
+        if(t.given==='pct'&&(k*100)%d!==0)k=t.k;
+      }
+      if(k===t.k&&d>2){k=(t.k%(d-1))+1;if(k%d===0||(t.given==='pct'&&(k*100)%d!==0))k=t.k;}
+    }
+    let q=pow10for(d),f=q.p/d,dec=decimalString(k,d),pct=dezPct(k,d);
+    let h='<b>Hilfsbeispiel:</b><div class="helpcalc">'+frac(k,d)+' = '+showNum(dec)+' = '+showNum(pct)+' %</div><div class="helpline">';
+    if(t.given==='fr'){
+      if(100%d===0&&d!==100){let e=100/d;h+='<b>Erweitere auf Hundertstel:</b> '+d+' · '+e+' = 100<br>'+frac(Z(k)+'·'+e,N(d)+'·'+e)+' = '+frac(Z(k*e),N(100))+'<br><b>Prozent:</b> Der Zähler zeigt es direkt: '+Z(k*e)+' Hundertstel = '+showNum(pct)+' %<br><b>Dezimalzahl:</b> Hundertstel = 2 Stellen nach dem Komma: '+showNum(dec);}
+      else if(d===100){h+='<b>Hundertstel:</b> Der Zähler zeigt es direkt: '+frac(Z(k),N(100))+' = '+Z(k)+' Hundertstel = '+showNum(pct)+' %<br><b>Dezimalzahl:</b> Hundertstel = 2 Stellen nach dem Komma: '+showNum(dec);}
+      else{
+        if(f===1)h+='<b>Bruch → Dezimalzahl:</b> Der Nenner '+N(d)+' hat '+q.m+' Null'+(q.m>1?'en':'')+': Die Dezimalzahl hat '+q.m+' Stelle'+(q.m>1?'n':'')+' nach dem Komma.<br>'+frac(Z(k),N(d))+' = '+showNum(dec)+'<br>';
+        else h+='<b>Bruch → Dezimalzahl:</b> Erweitere den Nenner auf '+q.p+': '+d+' · '+f+' = '+q.p+'.<br>'+frac(Z(k)+'·'+f,N(d)+'·'+f)+' = '+frac(Z(k*f),N(q.p))+' = '+showNum(dec)+'<br>';
+        h+='<b>Dezimalzahl → Prozent:</b> Prozent heisst Hundertstel. Mal 100 nehmen: das Komma wandert 2 Stellen nach rechts.<br>'+showNum(dec)+' · 100 = '+showNum(pct)+' %';
+      }
+    }else if(t.given==='dec'){
+      let digits=dec.split('.')[1]||'',m=digits.length||1,P=Math.pow(10,m),top=Math.round(parseFloat(dec)*P),g=gcd(top,P);
+      h+='<b>Dezimalzahl → Bruch:</b> '+m+' Stelle'+(m>1?'n':'')+' nach dem Komma heisst Nenner '+P+'. Der Zähler ist die Zahl ohne Komma: '+frac(Z(top),N(P))+(g>1?' = '+frac(top/g,P/g)+(t.level>=3?' (kürzen!)':' (gekürzt, musst du nicht)'):'')+'<br>';
+      if(m<=2){let e=Math.pow(10,2-m);h+='<b>Auf Hundertstel erweitern:</b> '+frac(Z(top)+'·'+e,N(P)+'·'+e)+' = '+frac(Z(top*e),N(100))+' → '+Z(top*e)+' Hundertstel = '+showNum(pct)+' %';}
+      else h+='<b>Dezimalzahl → Prozent:</b> Mal 100 nehmen: das Komma wandert 2 Stellen nach rechts.<br>'+showNum(dec)+' · 100 = '+showNum(pct)+' %';
+    }else{
+      let dz=(String(pct).split('.')[1]||'').length,sc=Math.pow(10,dz),pt=Math.round(+pct*sc),P2=100*sc,g=gcd(pt,P2);
+      h+='<b>Prozent → Bruch:</b> Prozent heisst Hundertstel: '+showNum(pct)+' % = '+frac(Z(showNum(pct)),N(100))+(dz?' = '+frac(Z(pt),N(P2))+' (mit '+sc+' erweitert, damit der Zähler ganz ist)':'')+(g>1?' = '+frac(pt/g,P2/g)+(t.level>=3?' (kürzen!)':' (gekürzt, musst du nicht)'):'')+'<br>';
+      h+='<b>Prozent → Dezimalzahl:</b> Durch 100 teilen: das Komma wandert 2 Stellen nach links.<br>'+showNum(pct)+' : 100 = '+showNum(dec);
+    }
+    return h+'</div>';
+  }
+
   function helpDezRev(t){
     let d=t.d,x=HX?{k:t.k}:revNumbers(t.level,d,t.k);
     let total=x.k;
@@ -749,9 +1065,11 @@ const TOPIC=(function(){
     if(cat==='subtrahieren')return taskAddSub(l,true);
     if(cat==='multiplizieren')return taskMulDiv(l,false);
     if(cat==='dividieren')return taskMulDiv(l,true);
-    return taskDezimal(l);
+    return taskDez3(l);
   }
   function check(raw,t){
+    if(t.kind==='dez3')return dez3Check(t);
+    if(t.cat==='kuchen'&&t.kind==='bild')return bildWrong(t).length===0;
     if(t.cat==='kuchen'&&t.interactive){
       let cnt=t.state.sh.reduce((a,p)=>a+p.filter(Boolean).length,0);
       return (t.mode!=='draw'||t.state.n===t.den)&&cnt===t.num*(t.ext||1);
@@ -773,23 +1091,24 @@ const TOPIC=(function(){
   let HX=false;   /* true: Lösungsweg mit den Zahlen der Aufgabe selbst (Prüfungsauswertung) statt Hilfsbeispiel */
   function helpExact(t){HX=true;try{return String(help(t)).split('Hilfsbeispiel:').join('Lösungsweg:');}finally{HX=false;}}
   function help(t){
+    if(t.kind==='dez3')return helpDez3(t);
     return t.cat==='kuchen'?helpKuchen(t):(t.cat==='kuerzen'?helpKuerzen(t):(t.cat==='erweitern'?helpErweitern(t):((t.cat==='addieren'||t.cat==='subtrahieren')?helpAddSub(t):((t.cat==='multiplizieren'||t.cat==='dividieren')?helpMulDiv(t):helpDezimal(t)))));
   }
 
   return {
     id:'brueche',   /* NIE ändern: sonst gehen gespeicherte Lernstände verloren */
     title:'Brüche Trainer',
-    subtitle:'Brüche an Kuchen und Quadraten ablesen, umwandeln, kürzen, erweitern und damit rechnen',
+    subtitle:'Bruchmodelle, Brüche – Dezimalzahlen – Prozent, kürzen, erweitern und damit rechnen',
     subtitles:{
-      kuchen:'Brüche an Kuchen und Quadraten ablesen, einfärben und selbst einteilen',
-      dezimal:'Brüche in Dezimalzahlen umwandeln und Dezimalzahlen als Brüche schreiben',
+      kuchen:'Brüche an Kreis, Quadrat, Strecke, Bruchstreifen und Bruchbild ablesen, einfärben und selbst einteilen',
+      dezimal:'Bruch, Dezimalzahl und Prozent: von einer Schreibweise auf die beiden anderen schliessen',
       kuerzen:'Brüche vollständig kürzen',
       erweitern:'Brüche erweitern und fehlende Zahlen ergänzen',
       addieren:'Brüche addieren',
       subtrahieren:'Brüche subtrahieren',
       multiplizieren:'Brüche multiplizieren',
       dividieren:'Brüche dividieren',
-      mix:'Alle Bruch-Kategorien gemischt: ablesen, umwandeln, kürzen, erweitern und rechnen'
+      mix:'Alle Bruch-Kategorien gemischt: Bruchmodelle, Bruch – Dezimalzahl – Prozent, kürzen, erweitern und rechnen'
     },
     levels:LEVELS,
     raceLevel:2,       /* Zeitrennen: immer Aufgaben von Level 3 (Profi) */
@@ -799,13 +1118,24 @@ const TOPIC=(function(){
       choices:CAT_KEYS.map(k=>({v:k,label:CATS[k].icon+' '+CATS[k].name})).concat([{v:'mix',label:'🎲 Gemischt'}]),
       default:'kuchen'
     },
-    css:'.q{font-size:22px;font-weight:bold;margin-bottom:8px}.hint{font-size:14px;font-weight:normal;color:#555;margin-top:4px}.qmark{display:inline-block;min-width:30px;border-bottom:3px solid #c62828;color:#c62828;font-weight:bold}.decnum{font-size:34px;font-weight:bold}.qf .frac{font-size:24px;margin:0 3px}.ctl{font-size:18px;margin:6px 0}.ctl .pm{font-size:22px;font-weight:bold;width:40px;height:36px;margin:0 4px;cursor:pointer}.cnt{font-weight:bold;font-size:22px;display:inline-block;min-width:28px}.pie.click path,.pie.click circle{cursor:pointer}.pie.click path:hover,.pie.click circle:hover{stroke:#0f172a;stroke-width:3}.pies{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:10px 0}.pie{max-width:100%;height:auto}.sqr rect{shape-rendering:crispEdges}.sqr.click rect:hover{stroke:#0f172a;stroke-width:3}.sqr.click rect{cursor:pointer}.eq{font-size:34px}.eqs{font-size:34px;margin:0 6px}.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 5px;line-height:1.15;font-size:34px}.frac .fn{border-bottom:3px solid currentColor;padding:0 8px 2px}.frac .fd{padding:2px 8px 0}.whole{font-size:44px;vertical-align:middle;margin-right:4px}.helpcalc{font-size:22px;font-weight:bold;margin:10px 0 6px}.helpcalc .frac,.hc .frac{font-size:22px}.hc .whole{font-size:28px}.hc{font-weight:bold}.helpline{font-size:16px;line-height:1.5}.cn{color:#c62828;font-weight:bold}.cz{color:#2e7d32;font-weight:bold}.legend{font-size:14px;color:#444}',
+    css:'.q{font-size:22px;font-weight:bold;margin-bottom:8px}.hint{font-size:14px;font-weight:normal;color:#555;margin-top:4px}.qmark{display:inline-block;min-width:30px;border-bottom:3px solid #c62828;color:#c62828;font-weight:bold}.decnum{font-size:34px;font-weight:bold}.qf .frac{font-size:24px;margin:0 3px}.ctl{font-size:18px;margin:6px 0}.ctl .pm{font-size:22px;font-weight:bold;width:40px;height:36px;margin:0 4px;cursor:pointer}.cnt{font-weight:bold;font-size:22px;display:inline-block;min-width:28px}.pie.click{touch-action:none;user-select:none;-webkit-user-select:none}.pie.click path,.pie.click circle{cursor:pointer}.pie.click [data-i]:hover{fill:#e8f5e9}.pie.click [data-i][fill="#9ccc65"]:hover{fill:#8bc34a}.pies{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:10px 0}.pie{max-width:100%;height:auto}.sqr rect{shape-rendering:crispEdges}.sqr.click rect{cursor:pointer}.eq{font-size:34px}.eqs{font-size:34px;margin:0 6px}.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 5px;line-height:1.15;font-size:34px}.frac .fn{border-bottom:3px solid currentColor;padding:0 8px 2px}.frac .fd{padding:2px 8px 0}.whole{font-size:44px;vertical-align:middle;margin-right:4px}.helpcalc{font-size:22px;font-weight:bold;margin:10px 0 6px}.helpcalc .frac,.hc .frac{font-size:22px}.hc .whole{font-size:28px}.hc{font-weight:bold}.helpline{font-size:16px;line-height:1.5}.cn{color:#c62828;font-weight:bold}.cz{color:#2e7d32;font-weight:bold}.legend{font-size:14px;color:#444}.dpc{display:flex;flex-direction:column;align-items:center;gap:6px;align-self:stretch}.dpc>:not(.dpt){flex:1;display:flex;align-items:center}.dpe{align-self:stretch;display:flex;align-items:center;padding-top:26px}.dpt{height:20px;line-height:20px}.dpc>input.dpi{flex:none;margin:auto 0;display:block}.dpt{font-size:15px;font-weight:bold;color:#546e7a}.dpr{display:inline-flex;align-items:center;gap:6px}.dpl{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:10px;font-size:26px;margin:14px 0}.dpg{font-weight:bold}.dpg .frac{font-size:30px}.dpe,.dpu{font-size:26px}.dpq{display:inline-block;min-width:28px;border-bottom:3px solid #c62828;color:#c62828;font-weight:bold;text-align:center}.dph .frac{opacity:.55}.dpi{width:100px;font-size:22px;font-weight:bold;padding:4px 6px;text-align:center;border:2px solid #90a4ae;border-radius:8px;box-sizing:border-box}.dpi:focus{outline:none;border-color:#1976d2}.dpi.ok{border-color:#43a047;background:#e8f5e9}.dpx{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:22px;margin:10px 0 18px}.dpopt{font-weight:normal;font-size:13px;color:#78909c}.dpg2{display:grid;grid-template-columns:auto 120px auto;align-items:center;justify-items:center}.dpg2 .dpfl{grid-column:1;grid-row:2}.dpg2 .dpe2{grid-column:2;grid-row:2;font-size:26px}.dpg2 .dpfr{grid-column:3;grid-row:2}.arc{grid-column:1/4;position:relative;height:22px;border:2px solid #90a4ae;width:calc(100% - 62px);justify-self:start;margin-left:16px;margin-right:0}.arct{grid-row:1;border-bottom:none;border-radius:16px 16px 0 0;margin-top:14px}.arcb{grid-row:3;border-top:none;border-radius:0 0 16px 16px;margin-bottom:6px}.arc::after{content:"";position:absolute;right:-7px;border:5px solid transparent}.arct::after{bottom:-3px;border-top:8px solid #90a4ae;border-bottom:0}.arcb::after{top:-3px;border-bottom:8px solid #90a4ae;border-top:0}.arcin{font-size:24px;position:absolute;left:50%;transform:translateX(-50%);background:#fff;padding:0 4px;display:flex;align-items:center;gap:3px;font-weight:bold}.arct .arcin{top:-16px}.arcb .arcin{bottom:-16px}.dpm{width:58px!important;font-size:17px!important;padding:2px 4px!important}.dpt2{font-size:16px;font-weight:bold;color:#546e7a}.dp100{font-size:22px;font-weight:bold;padding-top:2px}.dpx .frac{font-size:26px}.dpi.bad{border-color:#e53935;background:#ffebee}.dpf{display:inline-flex;flex-direction:column;align-items:center;gap:4px;vertical-align:middle}.dpf .dpi{width:76px}.dpl2{display:block;width:90px;border-top:3px solid currentColor}.pies.stk{flex-direction:column;align-items:center;gap:10px}.bild{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:center;margin:10px 0}.bildsvg{max-width:100%;height:auto}.bildin{display:flex;flex-direction:column;gap:10px;text-align:left}.bi{font-size:20px;display:block}.bfi{font-size:20px;width:96px;padding:4px 6px;text-align:center;margin-left:4px}.sw{display:inline-block;width:22px;height:22px;border:2px solid;vertical-align:-5px;border-radius:4px;box-sizing:border-box}.lin rect{shape-rendering:auto}',
     makeTask:makeTask,
     mount:mount,
     check:check,
     help:help,
     helpExact:helpExact,
     wrongNote:function(raw,t){   /* Zusatzmeldung bei falscher Antwort */
+      if(t.kind==='dez3'){
+        let bad=dez3Wrong(t),note='';
+        let a=t.vals.fn,b=t.vals.fd;
+        if(bad.indexOf('fr')>=0&&t.level>=3&&t.given!=='fr'&&/^\d+$/.test(a||'')&&/^\d+$/.test(b||'')&&+b>0&&(+a)*t.d===t.k*(+b)&&gcd(+a,+b)>1){
+          note='<br>💡 Dein Bruch hat den richtigen Wert, aber du musst ihn noch <b>kürzen</b>.';
+          bad=bad.filter(function(x){return x!=='fr';});
+        }
+        let w=bad.map(function(k){return DEZ3_NAME[k];});
+        return note+(w.length?'<br>💡 Noch nicht richtig: <b>'+w.join(', ')+'</b>':'');
+      }
+      if(t.kind==='bild'){let w=bildWrong(t);return w.length?'<br>💡 Noch nicht richtig: <b>'+w.join(', ')+'</b>':'';}
       if(t.cat==='kuerzen'){
         let f=parseFraction(raw);
         if(f&&f.den>0&&f.num>0&&f.num*t.den===f.den*t.num&&gcd(f.num,f.den)>1)return '<br>💡 Dein Bruch hat den richtigen Wert, aber er lässt sich <b>noch weiter kürzen</b>.';
