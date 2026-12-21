@@ -24,7 +24,7 @@ function page(msg) {
 <meta name="robots" content="noindex"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>Mathe Tools – Lehrpersonen</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f4f6fb;color:#1d2433}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#ecf2fd;color:#1d2433}
 form{width:100%;max-width:360px;background:#fff;border:1px solid #dde2ee;border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:12px}
 h1{margin:0;font-size:1.3rem}
 p{margin:0;color:#6b7488;font-size:.95rem}
