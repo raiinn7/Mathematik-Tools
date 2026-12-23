@@ -644,12 +644,119 @@ const TOWER=(function(){
   return {id:'tower',icon:'🏠',name:'Stapelturm',hint:'Leertaste oder Tippen = Stein fallen lassen · Esc = beenden',cost:1,tries:TRIES,start:start,stop:stop,sim:{newState:newState,drop:drop,step:step,W:W,BH:BH,GROUND:GROUND}};
 })();
 
+const JUMP=(function(){
+  /* Himmelshüpfer (Sprungspiel): Die Figur springt von selbst. Links/rechts steuern, nicht herunterfallen. */
+  const W=360,H=540,TRIES=3,SCALE=1.15,GRAV=1500,JUMPV=-660,SPRINGV=-1050,MOVE=300,PW=68,PH=12,R=15;
+  function rnd(a,b){return a+Math.random()*(b-a);}
+  function gapFor(h){return Math.min(115,50+h/100);}            /* Abstand der Plattformen wächst mit der Höhe (max. Sprunghöhe ca. 145 px) */
+  function addPlat(s){
+    let h=-s.topY,y=s.topY-rnd(gapFor(h)*0.75,gapFor(h)),r=Math.random(),p={x:rnd(0,W-PW),y:y,t:'n',vx:0,broken:false,spring:false};
+    if(h>1500&&r<Math.min(0.3,h/12000))p.t='b';                  /* bricht beim Drauftreten: darunter liegt immer eine feste Plattform */
+    else if(h>800&&r<Math.min(0.55,0.15+h/14000)){p.t='m';p.vx=rnd(50,90+h/120)*(Math.random()<0.5?-1:1);}
+    if(p.t!=='b'&&Math.random()<0.07)p.spring=true;
+    s.plats.push(p);s.topY=y;
+    if(p.t==='b'){let q={x:rnd(0,W-PW),y:y-rnd(18,30),t:'n',vx:0,broken:false,spring:false};s.plats.push(q);s.topY=q.y;}
+  }
+  function newState(){
+    let s={phase:'ready',p:{x:W/2,y:H-90,vy:0,dir:0,face:1},plats:[{x:W/2-PW/2,y:H-60,t:'n',vx:0}],topY:H-60,cam:0,best:0,score:0,deadTime:0,time:0,keys:{l:false,r:false},touch:0};
+    while(s.topY>-H)addPlat(s);
+    return s;
+  }
+  function step(s,dt){
+    s.time+=dt;let p=s.p;
+    if(s.phase==='ready'){p.y=H-90+Math.sin(s.time*5)*8;return;}
+    if(s.phase==='dead'){s.deadTime+=dt;p.vy+=GRAV*dt;p.y+=p.vy*dt;return;}
+    let dir=(s.keys.r?1:0)-(s.keys.l?1:0)||s.touch;
+    p.x+=dir*MOVE*dt;if(dir)p.face=dir;
+    if(p.x<-R)p.x+=W+2*R;if(p.x>W+R)p.x-=W+2*R;                 /* am Rand auf der anderen Seite wieder hinein */
+    let oy=p.y;p.vy+=GRAV*dt;p.y+=p.vy*dt;
+    s.plats.forEach(q=>{if(q.t==='m'){q.x+=q.vx*dt;if(q.x<0){q.x=0;q.vx*=-1;}if(q.x>W-PW){q.x=W-PW;q.vx*=-1;}}if(q.broken)q.fall=(q.fall||0)+600*dt;});
+    if(p.vy>0){
+      for(const q of s.plats){
+        if(q.broken)continue;
+        if(oy+R<=q.y&&p.y+R>=q.y&&p.x>q.x-8&&p.x<q.x+PW+8){
+          if(q.t==='b'){q.broken=true;continue;}
+          p.y=q.y-R;p.vy=(q.spring&&Math.abs(p.x-(q.x+PW/2))<18)?SPRINGV:JUMPV;break;
+        }
+      }
+    }
+    let line=s.cam+H*0.42;                                       /* Kamera folgt nach oben */
+    if(p.y<line)s.cam=p.y-H*0.42;
+    s.score=Math.max(s.score,Math.floor((H-90-p.y)/10));
+    while(s.topY>s.cam-80)addPlat(s);
+    s.plats=s.plats.filter(q=>q.y<s.cam+H+40&&!(q.broken&&q.fall>H));
+    if(p.y-R>s.cam+H){s.phase='dead';s.deadTime=0;}
+  }
+  function outline(ctx,t,x,y){ctx.lineWidth=4;ctx.strokeStyle='rgba(0,0,0,.55)';ctx.strokeText(t,x,y);ctx.fillStyle='#fff';ctx.fillText(t,x,y);}
+  function draw(ctx,s){
+    ctx.fillStyle='#fbf7ec';ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle='#e7e0cc';ctx.lineWidth=1;let off=((-s.cam)%20+20)%20;
+    for(let y=off;y<H;y+=20){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+    for(let x=0;x<W;x+=20){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    s.plats.forEach(q=>{let y=q.y-s.cam+(q.fall||0);if(y<-20||y>H+20)return;
+      ctx.fillStyle=q.t==='m'?'#42a5f5':q.t==='b'?'#a1887f':'#66bb6a';
+      if(q.broken){ctx.save();ctx.globalAlpha=0.6;ctx.fillRect(q.x,y,PW/2-2,PH);ctx.fillRect(q.x+PW/2+2,y+4,PW/2-2,PH);ctx.restore();return;}
+      ctx.beginPath();if(ctx.roundRect)ctx.roundRect(q.x,y,PW,PH,6);else ctx.rect(q.x,y,PW,PH);ctx.fill();
+      ctx.strokeStyle='rgba(0,0,0,.3)';ctx.lineWidth=1.5;ctx.stroke();
+      if(q.t==='b'){ctx.strokeStyle='rgba(60,30,10,.6)';ctx.beginPath();ctx.moveTo(q.x+PW/2,y);ctx.lineTo(q.x+PW/2-4,y+PH);ctx.stroke();}
+      if(q.spring){let sx=q.x+PW/2;ctx.strokeStyle='#757575';ctx.lineWidth=2.5;ctx.beginPath();for(let i=0;i<4;i++){ctx.lineTo(sx+(i%2?5:-5),y-3-i*3);}ctx.stroke();ctx.fillStyle='#e53935';ctx.fillRect(sx-8,y-15,16,4);}
+    });
+    let p=s.p,px=p.x,py=p.y-s.cam,sq=Math.max(-0.18,Math.min(0.18,p.vy/4000));
+    ctx.save();ctx.translate(px,py);ctx.scale(1-sq,1+sq);
+    ctx.fillStyle='#7e57c2';ctx.beginPath();ctx.arc(0,0,R,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#4527a0';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.face*5-4,-4,5,0,Math.PI*2);ctx.arc(p.face*5+6,-4,5,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#222';ctx.beginPath();ctx.arc(p.face*5-4+p.face*1.5,-3,2.3,0,Math.PI*2);ctx.arc(p.face*5+6+p.face*1.5,-3,2.3,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='#ffd54f';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-8,-R+2);ctx.lineTo(-4,-R-6);ctx.moveTo(6,-R+2);ctx.lineTo(9,-R-6);ctx.stroke();
+    ctx.restore();
+    ctx.textAlign='center';ctx.font='bold 30px Arial';outline(ctx,String(s.score),W/2,42);
+    if(s.phase==='ready'){ctx.font='bold 18px Arial';outline(ctx,'← → oder A / D = steuern',W/2,H/2+60);outline(ctx,'Handy: links / rechts tippen',W/2,H/2+86);outline(ctx,'Taste oder Tippen = Start',W/2,H/2+112);}
+  }
+  let run=null;
+  function stop(){
+    if(!run)return;
+    cancelAnimationFrame(run.raf);
+    document.removeEventListener('keydown',run.onKey);document.removeEventListener('keyup',run.onUp);
+    run=null;
+  }
+  function start(root,onEnd){
+    stop();root.innerHTML='';
+    let K=Math.max(0.7,Math.min(SCALE,(window.innerHeight-190)/H,(window.innerWidth-60)/W));
+    let canvas=document.createElement('canvas');canvas.width=Math.round(W*K);canvas.height=Math.round(H*K);
+    canvas.style.touchAction='none';root.appendChild(canvas);
+    let ctx=canvas.getContext('2d');if(ctx)ctx.setTransform(K,0,0,K,0,0);
+    let s=newState(),r={raf:0,ended:false,last:0};
+    let go=()=>{if(s.phase==='ready'){s.phase='play';s.p.vy=JUMPV;}};
+    r.onKey=function(e){let k=e.key;
+      if(k==='ArrowLeft'||k==='a'||k==='A'){e.preventDefault();s.keys.l=true;go();}
+      else if(k==='ArrowRight'||k==='d'||k==='D'){e.preventDefault();s.keys.r=true;go();}
+      else if(k===' '||k==='ArrowUp'){e.preventDefault();go();}};
+    r.onUp=function(e){let k=e.key;if(k==='ArrowLeft'||k==='a'||k==='A')s.keys.l=false;if(k==='ArrowRight'||k==='d'||k==='D')s.keys.r=false;};
+    document.addEventListener('keydown',r.onKey);document.addEventListener('keyup',r.onUp);
+    let side=e=>{let b=canvas.getBoundingClientRect();return (e.clientX-b.left)<b.width/2?-1:1;};
+    canvas.addEventListener('pointerdown',function(e){e.preventDefault();go();s.touch=side(e);try{canvas.setPointerCapture(e.pointerId);}catch(_){}});
+    canvas.addEventListener('pointermove',function(e){if(s.touch)s.touch=side(e);});
+    let up=function(){s.touch=0;};canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
+    run=r;
+    function loop(t){
+      if(run!==r)return;
+      let dt=r.last?Math.min(0.033,(t-r.last)/1000):0;r.last=t;
+      step(s,dt);
+      if(ctx)draw(ctx,s);
+      if(s.phase==='dead'&&s.deadTime>0.8&&!r.ended){r.ended=true;onEnd(s.score);return;}
+      r.raf=requestAnimationFrame(loop);
+    }
+    r.raf=requestAnimationFrame(loop);
+  }
+  return {id:'jump',icon:'🦘',name:'Himmelshüpfer',hint:'← → oder A / D (Handy: links / rechts tippen) = steuern · Esc = beenden',cost:1,tries:TRIES,start:start,stop:stop,sim:{newState:newState,step:step,W:W,H:H}};
+})();
+
 const GAMES={
   flappy:{id:'flappy',icon:'🐦',name:GAME.name,hint:'Leertaste (oder Klick / Tippen) = fliegen · Esc = beenden',cost:GAME.cost,tries:GAME.tries,start:function(r,e){GAME.start(r,e);},stop:function(){GAME.stop();}},
   snake:SNAKE,
-  tower:TOWER
+  tower:TOWER,
+  jump:JUMP
 };
-const GAMES_ORDER=['flappy','snake','tower'];
+const GAMES_ORDER=['flappy','snake','tower','jump'];
 </script>
 
 <!-- ╔══════════════════════════════════════════════════════════════════════╗

@@ -16,7 +16,7 @@
 | LU J Terme umformen | – | `lu-j-terme-umformen/` |
 | LU K Diagramme | – | `lu-k-diagramme/` |
 | LU L Zufall | – | `lu-l-zufall/` |
-| LU M Zweidimensional | – | `lu-m-zweidimensional/` |
+| LU M Zweidimensional | Figuren Trainer | `lu-m-zweidimensional/` |
 | LU N Dreidimensional | – | `lu-n-dreidimensional/` |
 | LU O Strecken, Flächen, Volumen | – | `lu-o-strecken-flaechen-volumen/` |
 | LU P Einführung Gleichung | – | `lu-p-einfuehrung-gleichung/` |
