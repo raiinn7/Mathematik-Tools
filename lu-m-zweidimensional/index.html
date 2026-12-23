@@ -210,19 +210,32 @@ const TOPIC=(function(){
     let k=pick(l===0?TRI_L1:TRI_ALL),f=makeTri(k);
     let t={cat:'figuren',level:l,kind:'tri2',key:k,interactive:true,noInput:true,state:{sel:{}},answer:TRI[k].join(' + '),text:'Dreieck '+k+Math.random()};
     t.need={a:TRI[k][0],s:TRI[k][1]};
-    t.html=headQ('Wie heisst dieses Dreieck?',l===0?'Wähle eine Antwort pro Zeile. Gleich lange Seiten sind mit Strichen markiert, rechte Winkel mit ∟.':'Wähle eine Antwort pro Zeile. Bei den Seiten den genauesten Namen.')
+    t.html=headQ('Was trifft auf dieses Dreieck zu?',l===0?'Wähle eine Antwort pro Zeile. Gleich lange Seiten sind mit Strichen markiert, rechte Winkel mit ∟.':'Wähle eine Antwort pro Zeile. Bei den Seiten den genauesten Namen.')
       +'<div class="fz-fig">'+figSvg(f,l>=1)+'</div><div class="fz-lab">nach den Winkeln</div>'+btns('one','a',W_ANG)+'<div class="fz-lab">nach den Seiten</div>'+btns('one','s',W_SID);
     t.topic='tri';return t;
   }
-  /* Viereck benennen (genauester Name) */
+  /* Viereck: Eigenschaften bestimmen (Level 1), ab Level 2 zusätzlich den Namen schreiben */
+  const QP_PAR={quadrat:'2 Paare',rechteck:'2 Paare',raute:'2 Paare',parallelogramm:'2 Paare',gltrapez:'1 Paar',trapez:'1 Paar',drachen:'keine',allgemein:'keine'};
+  const S_ALL='alle 4 Seiten gleich lang',S_GEG='je 2 gegenüberliegende Seiten gleich lang',S_NUR='nur 2 gegenüberliegende Seiten gleich lang',S_NB='je 2 benachbarte Seiten gleich lang',S_NO='keine Seiten gleich lang';
+  const QP_SID={quadrat:S_ALL,rechteck:S_GEG,raute:S_ALL,parallelogramm:S_GEG,gltrapez:S_NUR,trapez:S_NO,drachen:S_NB,allgemein:S_NO};
+  const R_OPTS=['4 rechte Winkel','2 rechte Winkel','keine rechten Winkel'];
+  const NAME_OK={quadrat:['quadrat'],rechteck:['rechteck'],raute:['raute','rhombus'],parallelogramm:['parallelogramm'],gltrapez:['gleichschenkliges trapez','gleichschenklige trapez'],trapez:['trapez'],drachen:['drachenviereck','drachen','drachenvieleck'],allgemein:['allgemeines viereck','viereck','unregelmässiges viereck','unregelmaessiges viereck']};
+  function normName(x){return String(x||'').toLowerCase().replace(/ß/g,'ss').replace(/[.!]/g,'').replace(/\s+/g,' ').replace(/^(ein|eine|das|die|der) /,'').trim();}
+  function lev(a,b){let d=[];for(let i=0;i<=a.length;i++){d[i]=[i];}for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length];}
+  function nameOk(raw,k){let v=normName(raw);return NAME_OK[k].some(n=>v===n||(n.length>=8&&lev(v,n)<=1));}
   function tQuadName(l){
-    let k=pick(l===0?Q_L1:Q_ALL),f=quadOf(k,l);
-    let opts=l===0?Q_L1.slice():[k].concat(shuffle(NEAR[k]).slice(0,3));
-    let t={cat:'figuren',level:l,kind:'qname',key:k,interactive:true,noInput:true,state:{sel:{}},answer:QN[k],text:'Viereck '+k+Math.random()};
-    t.need={n:QN[k]};
-    t.html=headQ('Wie heisst dieses Viereck?',l===0?'Pfeile = parallele Seiten, Striche = gleich lange Seiten, ∟ = rechter Winkel.':'Wähle den genauesten Namen.')
-      +'<div class="fz-fig">'+figSvg(f,l>=1)+'</div>'+btns('one opts','n',shuffle(opts.map(x=>QN[x])));
-    t.topic='quad';return t;
+    let k=pick(l===0?Q_L1:Q_ALL),f=quadOf(k,l),nr=f.marks.right.length;
+    let t={cat:'figuren',level:l,kind:'qprop',key:k,interactive:true,noInput:true,state:{sel:{}},text:'Viereck '+k+Math.random(),topic:'quad'};
+    t.need={p:QP_PAR[k],r:nr===4?R_OPTS[0]:nr===2?R_OPTS[1]:R_OPTS[2],s:QP_SID[k]};
+    t.askName=l>=1;t.answer=t.askName?QN[k]:Object.values(t.need).join(' · ');
+    let sid=l===0?[S_ALL,S_GEG,S_NO]:[S_ALL,S_GEG,S_NUR,S_NB,S_NO];
+    t.html=headQ('Was trifft auf dieses Viereck zu?',(l===0?'Pfeile = parallele Seiten, Striche = gleich lange Seiten, ∟ = rechter Winkel. ':'')+'Wähle eine Antwort pro Zeile.')
+      +'<div class="fz-fig">'+figSvg(f,l>=1)+'</div>'
+      +'<div class="fz-lab">parallele Seiten</div>'+btns('one','p',['2 Paare','1 Paar','keine'])
+      +'<div class="fz-lab">rechte Winkel</div>'+btns('one','r',l===0?[R_OPTS[0],R_OPTS[2]]:R_OPTS)
+      +'<div class="fz-lab">gleich lange Seiten</div>'+btns('one','s',sid)
+      +(t.askName?'<div class="fz-lab">Wie heisst dieses Viereck? Schreibe den genauesten Namen.</div><input class="fz-name" autocomplete="off" spellcheck="false" placeholder="Name des Vierecks">':'');
+    return t;
   }
   /* umgekehrt: Name gegeben, richtige Figur auswählen */
   function tReverse(l){
@@ -459,7 +472,7 @@ const TOPIC=(function(){
   }
   function msg(t,s){if(t.el){let m=t.el.querySelector('.fz-msg');if(m)m.innerHTML=s;}}
   function check(raw,t){
-    if(t.need){for(const k in t.need)if(t.state.sel[k]!==t.need[k])return false;return true;}
+    if(t.need){for(const k in t.need)if(t.state.sel[k]!==t.need[k])return false;if(t.askName){let inp=t.el&&t.el.querySelector('.fz-name');if(!inp||!nameOk(inp.value,t.key))return false;}return true;}
     if(t.multi){let chosen=Object.keys(t.state.set).filter(k=>t.state.set[k]);return chosen.length===t.multi.length&&t.multi.every(x=>t.state.set[x]);}
     if(t.kind==='draw'){
       let P=t.state.pts;if(P.length<t.n){msg(t,'Du hast erst '+P.length+' von '+t.n+' Ecken gesetzt.');return false;}
@@ -489,6 +502,7 @@ const TOPIC=(function(){
     if(t.kind==='house')return H_HOUSE+H_QUAD;
     if(t.kind==='fourth')return '<div class="fz-help">Überlege, welche Seiten parallel oder gleich lang sein müssen. Zähle die Kästchen: Von A nach B gehst du gleich viele Kästchen wie von D nach C (beim Parallelogramm).</div>'+H_QUAD;
     if(t.kind==='draw'&&t.n===4)return '<div class="fz-help">Tipp: Zähle Kästchen. Gleich lange schräge Seiten erhältst du, wenn du gleich viele Kästchen nach rechts und nach oben gehst (zum Beispiel 2 nach rechts und 1 nach oben). Für einen rechten Winkel drehst du diesen Schritt: 1 nach links und 2 nach oben.</div>'+H_QUAD;
+    if(t.kind==='qprop')return H_QUAD+(t.askName?'<div class="fz-help">Schreibe den <b>genauesten</b> Namen. Ein Quadrat ist zwar auch ein Rechteck, aber «Quadrat» ist genauer.</div>':'');
     if(t.topic==='tri'||t.kind==='triang')return h+H_TRI;
     return h+H_QUAD;
   }
@@ -508,7 +522,7 @@ const TOPIC=(function(){
       +'.fz-row button:hover{border-color:#1976d2}.fz-row button.sel{background:#1976d2;border-color:#1976d2;color:#fff}.fz-row.opts{flex-direction:column;align-items:stretch;max-width:560px;margin-left:auto;margin-right:auto}.fz-row.opts button{text-align:left;font-size:17px}'
       +'.fz-row.multi button.sel::before{content:"✓ "}.fz-pics{display:grid;grid-template-columns:repeat(2,minmax(0,220px));justify-content:center}.fz-pics button{padding:6px}.fz-pics button.sel{background:#e3efff;border-color:#1976d2;border-width:4px}'
       +'.yn2 button{min-width:110px;font-size:22px}.fz-steck{font-size:19px;color:#1b2733;background:#f3f7fd;border-radius:10px;padding:10px 14px;margin:8px auto;max-width:560px;text-align:left}.fz-gridwrap{margin:8px auto;max-width:420px}'
-      +'.fz-tools{margin-top:4px}.fz-tools button{font-size:14px;padding:5px 12px;border-radius:8px;border:1px solid #90a4ae;background:#fff;cursor:pointer}.fz-msg{font-size:16px;color:#c62828;min-height:20px;margin-top:6px}.fz-help{text-align:left;font-size:15px;line-height:1.5;background:#f7f9fc;border-radius:10px;padding:10px 12px;margin:6px 0}',
+      +'.fz-tools{margin-top:4px}.fz-tools button{font-size:14px;padding:5px 12px;border-radius:8px;border:1px solid #90a4ae;background:#fff;cursor:pointer}.fz-msg{font-size:16px;color:#c62828;min-height:20px;margin-top:6px}.fz-name{font-size:20px;padding:8px 12px;width:min(360px,90%);border:2px solid #90a4ae;border-radius:10px;text-align:center;margin-top:4px}.fz-help{text-align:left;font-size:15px;line-height:1.5;background:#f7f9fc;border-radius:10px;padding:10px 12px;margin:6px 0}',
     makeTask:makeTask,
     mount:mount,
     check:check,
