@@ -51,7 +51,7 @@ h1{font-size:26px;margin:4px 0 6px}
 .gpbtn .gpi{font-size:30px}.gpbtn small{display:block;font-weight:normal;color:#667;font-size:12px}
 .gshop{margin-top:6px;font-size:14px;text-align:center}
 .exrow{display:block;padding:7px 4px;font-size:16px;cursor:pointer}.exrow input{width:18px;height:18px;vertical-align:-3px;margin-right:6px}.exlinks{font-size:13px;margin:6px 0 12px}.exlinks a{color:#1565c0;cursor:pointer;text-decoration:underline;margin-right:12px}.exbar{background:#5e35b1}.exc{border:1px solid #d5dde5;border-radius:10px;padding:8px 10px;margin:8px 0;cursor:pointer;background:#fafcfe}.exc:hover{background:#eef4fb}.exc.exdone{cursor:default;background:#f3faf3}.exwrong{border:1px solid #f0c4c4;background:#fff8f8;border-radius:10px;padding:10px;margin:10px 0;text-align:center}.exhelp{text-align:left;font-size:14px;border-top:1px dashed #d9b3b3;margin-top:8px;padding-top:8px}</style><style id="themeCss"></style><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-</head><body><div class="container"><div class="top"><div class="main"><h1 id="topicTitle"></h1><div class="sub" id="topicSubtitle"></div><div id="storeWarn" style="display:none;background:#fff3cd;border:1px solid #e0b100;border-radius:8px;padding:8px 12px;margin:0 0 12px;font-size:14px">⚠️ Dein Browser speichert den Lernstand nicht (z. B. in einem InPrivate-Fenster). Dein Fortschritt geht beim Schliessen verloren.</div>Name: <input id="name"><span id="optRow" style="display:none;margin-left:18px">Kategorie: <select id="topicOpt" style="font-size:15px;padding:4px"></select></span><p id="level"></p><div class="progress"><div id="fill" class="fill"></div><div id="loss" class="loss"></div></div><p>Richtig gelöst: <span id="correct">0</span></p><div id="examBar" class="racebar exbar">📝 Prüfung &nbsp;|&nbsp; Aufgabe <span id="examNo">1</span> / <span id="examTotal">20</span></div><div id="raceBar" class="racebar">⏱️ Noch <span id="raceTime">60</span> s &nbsp;|&nbsp; Richtig: <span id="raceCount">0</span></div><div id="task" class="task"></div><input id="answer" class="answer"><div class="keypad num" id="keypad"><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="del" class="kdel">⌫</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k=",">,</button><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="ok" class="kok">Prüfen</button><button data-k="0" class="kzero">0</button></div><button class="btn check" onclick="checkAnswer()">Prüfen</button><div id="feedback"></div></div><div class="ach"><div class="cookies" title="Cookies">🍪 <b id="cookieShow">0</b></div><h3>🏆 Achievements</h3><div class="achwrap"><ul id="achSizer" aria-hidden="true"></ul><ul id="achievements"></ul></div><div id="recordBox"><h3>🏅 Rekorde</h3><ul id="recordList"></ul></div></div></div><div class="footer"><select id="lvlSel" class="btn small" onchange="lvlSelChange()"></select><button id="gameBtn" class="btn small" onclick="openGame()"></button><button id="raceBtn" class="btn small" onclick="startRace()">⏱️ Zeitrennen</button><button id="examBtn" class="btn small" onclick="examBtnClick()">📝 Prüfungsmodus</button><button id="examHistBtn" class="btn small" onclick="examHistory()" disabled>📋 Prüfungsergebnisse</button></div></div><div id="popup" class="popup"><div class="box"><h2 id="popupTitle"></h2><p id="popupText"></p><button onclick="closePopup()">Weiter</button></div></div><div id="examSetup" class="popup"><div class="box" style="max-width:420px;text-align:left"><h2 style="text-align:center;margin-top:0">📝 Prüfungsmodus</h2><p style="font-size:14px">20 Aufgaben aus allen Schwierigkeitsstufen (Level 2 bis 5), jede Aufgabe nur <b>ein</b> Versuch, ohne Hilfe. Kein XP und keine Cookies. Am Ende siehst du, wie du in jeder Kategorie abgeschnitten hast.</p><b>Welche Kategorien möchtest du prüfen?</b><div class="exlinks"><a onclick="examSetupAll(true)">alle</a><a onclick="examSetupAll(false)">keine</a></div><div id="examCats"></div><div id="examHint" style="color:#c62828;font-size:14px;min-height:18px"></div><div style="display:flex;gap:10px;justify-content:center;margin-top:8px"><button id="examStartBtn" class="btn" onclick="examStart()">Starten</button><button class="btn" onclick="examSetupClose()">Abbrechen</button></div></div></div><div id="gameOverlay" class="gameov"><div class="gamebox"><h2 id="gameTitle"></h2><div id="gameRoot"></div><div class="gamehint" id="gameHint">Leertaste (oder Klick / Tippen) = fliegen · Esc = beenden</div><div id="gameResult"></div><div class="gamebtns"><button id="gameAgain" class="btn" onclick="gameAgainClick(this)"></button><button id="gameSwitch" class="btn" onclick="showGamePicker()" style="display:none">🎮 Anderes Spiel</button><button class="btn" onclick="closeGame(this)">Schliessen</button></div></div></div>
+</head><body><div class="container"><div class="top"><div class="main"><h1 id="topicTitle"></h1><div class="sub" id="topicSubtitle"></div><div id="storeWarn" style="display:none;background:#fff3cd;border:1px solid #e0b100;border-radius:8px;padding:8px 12px;margin:0 0 12px;font-size:14px">⚠️ Dein Browser speichert den Lernstand nicht (z. B. in einem InPrivate-Fenster). Dein Fortschritt geht beim Schliessen verloren.</div>Name: <input id="name"><span id="optRow" style="display:none;margin-left:18px">Kategorie: <select id="topicOpt" style="font-size:15px;padding:4px"></select></span><p id="level"></p><div class="progress"><div id="fill" class="fill"></div><div id="loss" class="loss"></div></div><p>Richtig gelöst: <span id="correct">0</span></p><div id="examBar" class="racebar exbar">📝 Prüfung &nbsp;|&nbsp; Aufgabe <span id="examNo">1</span> / <span id="examTotal">20</span></div><div id="raceBar" class="racebar">⏱️ Noch <span id="raceTime">60</span> s &nbsp;|&nbsp; Richtig: <span id="raceCount">0</span></div><div id="task" class="task"></div><input id="answer" class="answer"><div class="keypad num" id="keypad"><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="del" class="kdel">⌫</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k=",">,</button><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="ok" class="kok">Prüfen</button><button data-k="0" class="kzero">0</button></div><button class="btn check" onclick="pruefen(event)">Prüfen</button><div id="feedback"></div></div><div class="ach"><div class="cookies" title="Cookies">🍪 <b id="cookieShow">0</b></div><h3>🏆 Achievements</h3><div class="achwrap"><ul id="achSizer" aria-hidden="true"></ul><ul id="achievements"></ul></div><div id="recordBox"><h3>🏅 Rekorde</h3><ul id="recordList"></ul></div></div></div><div class="footer"><select id="lvlSel" class="btn small" onchange="lvlSelChange()"></select><button id="gameBtn" class="btn small" onclick="openGame()"></button><button id="raceBtn" class="btn small" onclick="startRace()">⏱️ Zeitrennen</button><button id="examBtn" class="btn small" onclick="examBtnClick()">📝 Prüfungsmodus</button><button id="examHistBtn" class="btn small" onclick="examHistory()" disabled>📋 Prüfungsergebnisse</button></div></div><div id="popup" class="popup"><div class="box"><h2 id="popupTitle"></h2><p id="popupText"></p><button onclick="closePopup()">Weiter</button></div></div><div id="examSetup" class="popup"><div class="box" style="max-width:420px;text-align:left"><h2 style="text-align:center;margin-top:0">📝 Prüfungsmodus</h2><p style="font-size:14px">20 Aufgaben aus allen Schwierigkeitsstufen (Level 2 bis 5), jede Aufgabe nur <b>ein</b> Versuch, ohne Hilfe. Kein XP und keine Cookies. Am Ende siehst du, wie du in jeder Kategorie abgeschnitten hast.</p><b>Welche Kategorien möchtest du prüfen?</b><div class="exlinks"><a onclick="examSetupAll(true)">alle</a><a onclick="examSetupAll(false)">keine</a></div><div id="examCats"></div><div id="examHint" style="color:#c62828;font-size:14px;min-height:18px"></div><div style="display:flex;gap:10px;justify-content:center;margin-top:8px"><button id="examStartBtn" class="btn" onclick="examStart()">Starten</button><button class="btn" onclick="examSetupClose()">Abbrechen</button></div></div></div><div id="gameOverlay" class="gameov"><div class="gamebox"><h2 id="gameTitle"></h2><div id="gameRoot"></div><div class="gamehint" id="gameHint">Leertaste (oder Klick / Tippen) = fliegen · Esc = beenden</div><div id="gameResult"></div><div class="gamebtns"><button id="gameAgain" class="btn" onclick="gameAgainClick(this)"></button><button id="gameSwitch" class="btn" onclick="showGamePicker()" style="display:none">🎮 Anderes Spiel</button><button class="btn" onclick="closeGame(this)">Schliessen</button></div></div></div>
 
 <!-- ╔══════════════════════════════════════════════════════════════════════╗
      ║  1) THEMEN-BLOCK  –  hier steht ALLES, was zum Thema gehört          ║
@@ -62,7 +62,8 @@ h1{font-size:26px;margin:4px 0 6px}
    THEMA: Figuren Trainer – LU M Zweidimensional
    Kategorie 1: Dreiecke & Vierecke bestimmen
    Kategorie 2: Vierecke: Umfang und Fläche (Figur gezeichnet)
-   Kategorie 3: Formeln anwenden (nur Zahlen, Tabellen und Texte)
+   Kategorie 3: Dreiecke: Umfang und Fläche (Figur gezeichnet)
+   Kategorie 4: Formeln anwenden (nur Zahlen, Tabellen und Texte)
 
    NEUE KATEGORIE HINZUFÜGEN (Lernstände bleiben erhalten):
      1. In CATS einen Eintrag ergänzen und in makeTask() verzweigen.
@@ -77,7 +78,7 @@ h1{font-size:26px;margin:4px 0 6px}
      Level 4: Haus der Vierecke (alle passenden Namen), Dreieck aus Winkelangaben bestimmen,
               Eigenschaften (keine, eine, mehrere oder alle richtig), «Gibt es das?»
      Level 5: Figuren selbst auf dem Gitter zeichnen, 4. Eckpunkt ergänzen, Steckbriefe
-   Levels der Kategorien 2 und 3: siehe UF_LEVEL und FO_LEVEL
+   Levels der Kategorien 2 bis 4: siehe UF_LEVEL, DR_LEVEL und FO_LEVEL (mit Mischung, siehe mixLevel)
    ========================================================================= */
 const TOPIC=(function(){
   function ri(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
@@ -88,7 +89,7 @@ const TOPIC=(function(){
   const D2R=Math.PI/180;
 
   const LEVELS=[{name:'Anfänger',icon:'👶'},{name:'Fortgeschritten',icon:'🛹'},{name:'Profi',icon:'😎'},{name:'Experte',icon:'🚀'},{name:'Meister',icon:'👑'}];
-  const CATS={figuren:{icon:'📐',name:'Dreiecke & Vierecke bestimmen'},ufzeichnung:{icon:'📏',name:'Vierecke: Umfang und Fläche'},ufformeln:{icon:'🧮',name:'Formeln anwenden'}};
+  const CATS={figuren:{icon:'📐',name:'Dreiecke & Vierecke bestimmen'},ufzeichnung:{icon:'📏',name:'Vierecke: Umfang und Fläche'},dreiecke:{icon:'🔺',name:'Dreiecke: Umfang und Fläche'},ufformeln:{icon:'🧮',name:'Formeln anwenden'}};
 
   /* ---------- Namen ---------- */
   const W_ANG=['spitzwinklig','rechtwinklig','stumpfwinklig'];
@@ -451,16 +452,16 @@ const TOPIC=(function(){
 
 
   /* =====================================================================
-     UMFANG UND FLÄCHE – gemeinsame Grundlage für die Kategorien «ufzeichnung» und «ufformeln»
+     UMFANG UND FLÄCHE – gemeinsame Grundlage für die Kategorien «ufzeichnung», «dreiecke» und «ufformeln»
        BU   Buchstaben der Formeln (hier ändern, falls das Lehrmittel andere braucht)
        GEN  erzeugt passende Masse (nur ganze Zahlen, geometrisch möglich, im Kopf rechenbar)
        SP   alle Rechnungen: was ist gesucht (z), was ist gegeben (g), was steht zusätzlich da (x),
             Formel (f), umgestellte Formel (u), Rechenschritte (st), typische Fehler (wr)
        geo  Zeichnung der Figur im richtigen Verhältnis
-     Dreiecke gezeichnet: Masse und Rechnungen gibt es schon (GEN.dreiA, SP.dreieck). Es fehlen nur
-     der Fall 'dreieck' in geo(), eine Kategorie in CATS und ihre Level (wie UF_LEVEL).
+       zeichneD  Zeichnung der Dreiecke (gedreht, Höhe innen/aussen, Rechteck oder Parallelogramm darum)
      ===================================================================== */
-  const BU={a:'a',b:'b',c:'c',d:'d',g:'g',h:'h',e:'e',f:'f',U:'U',A:'A'};
+  const BU={a:'a',b:'b',c:'c',d:'d',g:'g',h:'h',e:'e',f:'f',U:'U',A:'A',
+    D:'Fläche Dreieck',R:'Fläche Rechteck',P:'Fläche Parallelogramm'};
   function fo(s){return s.replace(/\{(\w)\}/g,(_,k)=>BU[k]);}          /* {a} → Buchstabe */
   function ein(s,m){return s.replace(/\{(\w)\}/g,(_,k)=>m[k]);}        /* {a} → Zahl */
   const FN={quadrat:'Quadrat',rechteck:'Rechteck',parallelogramm:'Parallelogramm',rhombus:'Rhombus',drachen:'Drachenviereck',trapez:'Trapez',dreieck:'Dreieck'};
@@ -473,39 +474,58 @@ const TOPIC=(function(){
     let lo=Math.min(x,y),hi=Math.max(x,y);
     if(lo<2||lo*hi>5000)return false;
     if(hi<=12)return true;
-    if(hi===25)return [2,4,6,8,10,12,20].includes(lo);
+    if(hi===25)return [2,4,8,10,20].includes(lo);
     if(hi%10||hi>100)return false;
     if(lo<=10||lo%10===0)return true;
-    if(lo<=12)return hi<=50;
+    if(lo<=12)return hi===20;
     return lo===25&&[40,100].includes(hi);
   }
+  /* Produkt, das nachher halbiert wird: gerade, nicht zu gross, ohne 11 · 11, 11 · 12, 12 · 12 */
+  function halbOk(x,y){return mulOk(x,y)&&x*y%2===0&&x*y<=2000&&!(Math.min(x,y)>10&&Math.max(x,y)<=12);}
   function zahl(big){return Math.random()<big?pick(GROSS):ri(3,12);}
   function suche(f){for(let i=0;i<20000;i++){let m=f();if(m)return m;}throw new Error('keine passenden Masse');}
   function verh(x,y,lo,hi){let q=x/y;return q>=lo&&q<=hi;}
   const gB=t=>t<=1?0.12:0.28;   /* Anteil grosser Zahlen */
   const GEN={
     quadrat:t=>suche(()=>{let a=t<=1?wpick([[8,ri(3,10)],[1,20]]):(Math.random()<0.25?pick([20,30,40,50]):ri(3,12));return a!==4&&{a:a,U:4*a,A:a*a};}),
-    rechteck:t=>suche(()=>{let a=zahl(gB(t)),b=zahl(gB(t));if(t<=1&&(a>30||b>10||a===25||a===11||a===12))return 0;
+    rechteck:t=>suche(()=>{let a=zahl(gB(t)),b=zahl(gB(t));if(t<=1&&(a>30||b>10||a===25||a===11||a===12))return 0;if(t>=4&&(a===25||b===25))return 0;
       return a>b&&mulOk(a,b)&&verh(a,b,1.15,3.4)&&a*b!==2*(a+b)&&{a:a,b:b,U:2*(a+b),A:a*b};}),
     para:t=>suche(()=>{let a=zahl(gB(t)),h=zahl(gB(t)),b=(a>12||h>12)?pick([10,12,15,20,25,30,40,50]):ri(3,12);if(b<=h||a===b||b>1.6*h)return 0;
       let o=Math.sqrt(b*b-h*h);return mulOk(a,h)&&verh(a,h,0.9,3)&&o>=0.25*h&&o<=0.75*a&&a*h!==2*(a+b)&&{a:a,b:b,h:h,o:o,U:2*(a+b),A:a*h};}),
     rhoH:t=>suche(()=>{let a=zahl(gB(t)),h=zahl(gB(t));if(h>=a)return 0;let o=Math.sqrt(a*a-h*h);
       return mulOk(a,h)&&mulOk(a,4)&&verh(h,a,0.6,0.96)&&a*h!==4*a&&{a:a,h:h,o:o,U:4*a,A:a*h};}),
-    rhoD:t=>suche(()=>{let e=zahl(gB(t)),f=zahl(gB(t));return e>f&&mulOk(e,f)&&e*f%2===0&&verh(f,e,0.4,0.9)&&{e:e,f:f,A:e*f/2};}),
+    rhoD:t=>suche(()=>{let e=zahl(gB(t)),f=zahl(gB(t));return e>f&&halbOk(e,f)&&verh(f,e,0.4,0.9)&&{e:e,f:f,A:e*f/2};}),
     /* Rhombus mit Diagonalen UND ganzzahliger Seite */
     rhoP:t=>{let v=pick([[8,6,5],[24,10,13],[40,30,25],[80,60,50]]);return {e:v[0],f:v[1],a:v[2],U:4*v[2],A:v[0]*v[1]/2};},
+    rhoK:t=>suche(()=>{let m=GEN.rhoD(t);return m.e<=10&&m.e*m.f<=60&&m;}),   /* kleine Zahlen für den Einstieg ins Rückwärtsrechnen */
     draA:t=>GEN.rhoD(t),
     draU:t=>suche(()=>{let g=Math.random()<gB(t),a=g?pick([10,20,30,40]):ri(3,10),b=g?pick([20,30,40,50,60]):ri(4,12);return verh(b,a,1.3,2.4)&&{a:a,b:b,U:2*(a+b)};}),
     trapA:t=>suche(()=>{let s=zahl(0.4),h=zahl(0.15),c=ri(2,40),a=s-c;
-      if(s===25||a-c<2||!mulOk(s,h)||s*h%2||!verh(h,a,0.35,1)||!verh(c,a,0.25,0.8))return 0;
+      if(s===25||s===30||a-c<2||!halbOk(s,h)||!verh(h,a,0.35,1)||!verh(c,a,0.25,0.8))return 0;
       if(s>=40&&(a%10||c%10))return 0;return {a:a,c:c,h:h,o:pick([0,0.5,0.3])*(a-c),A:s*h/2};}),
     /* gleichschenkliges Trapez, bei dem alle Masse ganzzahlig sind */
-    trapV:t=>{let v=pick([[8,2,4,5],[9,3,4,5],[13,7,4,5],[14,6,3,5],[16,4,8,10],[21,9,8,10],[15,5,12,13],[20,10,12,13],[80,20,40,50]]),a=v[0],c=v[1],h=v[2],b=v[3];return {a:a,b:b,c:c,d:b,h:h,o:(a-c)/2,U:a+2*b+c,A:(a+c)*h/2};},
+    trapV:t=>{let v=pick([[8,2,4,5],[9,3,4,5],[13,7,4,5],[14,6,3,5],[16,4,8,10],[15,5,12,13],[80,20,40,50]]),a=v[0],c=v[1],h=v[2],b=v[3];return {a:a,b:b,c:c,d:b,h:h,o:(a-c)/2,U:a+2*b+c,A:(a+c)*h/2};},
     trapU:t=>suche(()=>{let k=Math.random()<0.25?10:1,a=ri(5,12),c=ri(2,9),b=ri(3,9),d=ri(3,9),w=a-c;
       if(k===10&&a>10)return 0;if(w<2||Math.abs(b-d)>=w||w>=b+d)return 0;let o=(d*d-b*b+w*w)/(2*w),h=Math.sqrt(d*d-o*o);
       return o>=0&&o<=w&&verh(h,a,0.35,0.95)&&verh(c,a,0.25,0.8)&&{a:a*k,b:b*k,c:c*k,d:d*k,o:o*k,hz:h*k,U:(a+b+c+d)*k};}),
     dreiA:t=>suche(()=>{let g=zahl(gB(t)),h=zahl(gB(t)),a=h>12?h+pick([5,10]):h+ri(1,3);
-      return mulOk(g,h)&&g*h%2===0&&verh(h,g,0.35,1.6)&&g!==a&&Math.sqrt(a*a-h*h)<=g&&{g:g,h:h,a:a,A:g*h/2};}),
+      return halbOk(g,h)&&verh(h,g,0.35,1.6)&&g!==a&&Math.sqrt(a*a-h*h)<=g&&{g:g,h:h,a:a,A:g*h/2};}),
+    /* rechtwinkliges Dreieck: h ist zugleich eine Seite; mit dritter Seite a nur, wenn alles ganzzahlig ist */
+    dRe:t=>{if(Math.random()<0.4){let v=pick([[4,3,5],[3,4,5],[8,6,10],[6,8,10],[12,5,13],[12,9,15],[40,30,50]]);return {g:v[0],h:v[1],a:v[2],o:0,A:v[0]*v[1]/2};}
+      return suche(()=>{let g=zahl(gB(t)),h=zahl(gB(t));return halbOk(g,h)&&g*h<=400&&g!==h&&verh(h,g,0.4,1.6)&&{g:g,h:h,o:0,A:g*h/2};});},
+    /* Spitze irgendwo über der Grundlinie */
+    dIn:t=>suche(()=>{let g=zahl(gB(t)),h=zahl(gB(t));return halbOk(g,h)&&verh(h,g,0.4,1.1)&&{g:g,h:h,o:g*pick([0.25,0.35,0.65,0.75]),A:g*h/2};}),
+    /* mit einer schrägen Seite a, die es für die Fläche nicht braucht; Höhe innen oder ausserhalb */
+    dSp:t=>suche(()=>{let g=zahl(0.2),h=zahl(0.2),a=h>12?h+pick([5,10,20]):h+ri(1,5);if(!halbOk(g,h)||g===a||g===h)return 0;
+      let o=Math.sqrt(a*a-h*h),innen=o>=0.2*g&&o<=0.8*g&&verh(h,g,0.4,1.2),aussen=o>=1.2*g&&o<=2.2*g&&verh(h,o,0.4,1.3);return (innen||aussen)&&{g:g,h:h,a:a,o:o,A:g*h/2};}),
+    dAu:t=>suche(()=>{let m=GEN.dSp(t);return m.o>m.g&&m;}),
+    /* Rechteck oder Parallelogramm mit Dreieck darin */
+    dRR:t=>{let m=suche(()=>{let v=GEN.dIn(t);return (t>1||v.g*v.h<=100||v.g*v.h%100===0)&&v;});if(t<=1)m.o=0;m.R=m.g*m.h;m.D=m.A;delete m.A;return m;},
+    dRP:t=>{let m=GEN.dIn(t);m.o=m.g*pick([0.3,0.45]);m.P=m.g*m.h;m.D=m.A;delete m.A;return m;},
+    /* Umfang: alle Dreiecksarten, c liegt unten */
+    dU:t=>suche(()=>{let m;if(Math.random()<0.3){let v=pick([[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17],[30,40,50]]);m={a:v[1],b:v[0],c:v[2],U:v[0]+v[1]+v[2]};if(Math.random()<0.5)m={a:v[2],b:v[0],c:v[1],U:m.U};}
+      else if(Math.random()<0.15){let a=pick([4,5,6,7,8,9,10,11,12,20,30]);m={a:a,b:a,c:a,U:3*a};}else m=GEN.dreiU(t);
+      m.o=(m.b*m.b-m.a*m.a+m.c*m.c)/(2*m.c);let h=Math.sqrt(m.b*m.b-m.o*m.o);m.hz=h;return m.o>=-1e-9&&m.o<=m.c+1e-9&&verh(h,m.c,0.35,1.5)&&m;}),
     dreiU:t=>suche(()=>{let k=Math.random()<0.25?10:1,a=ri(3,12),b=ri(3,12),c=ri(3,12);return a+b>c+1&&a+c>b+1&&b+c>a+1&&!(a===b&&b===c)&&{a:a*k,b:b*k,c:c*k,U:(a+b+c)*k};})
   };
 
@@ -527,10 +547,10 @@ const TOPIC=(function(){
     {n:'f',z:'f',g:'Ae',f:F_EF,u:'{f} = 2 · {A} : {e}',st:['2 · {A} : {e}',m=>2*m.A+' : '+m.e],wr:m=>[[m.A/m.e,TF.doppel]]},
     {n:'e',z:'e',g:'Af',f:F_EF,u:'{e} = 2 · {A} : {f}',st:['2 · {A} : {f}',m=>2*m.A+' : '+m.f],wr:m=>[[m.A/m.f,TF.doppel]]}];
   function sp(q,o){return Object.assign({q:q,x:''},o);}
-  function durch(q,z,k,f,wr){return sp(q,{z:z,g:'A'+k,f:f,u:'{'+z+'} = {A} : {'+k+'}',st:['{A} : {'+k+'}'],wr:m=>[[m.A-m[k],'Du hast minus gerechnet. Rückwärts von mal ist geteilt.']].concat(wr?wr(m):[])});}
+  function durch(q,z,k,f,wr){return sp(q,{z:z,g:'A'+k,f:f,u:'{'+z+'} = {A} : {'+k+'}',st:['{A} : {'+k+'}'],wr:m=>[[m.A-m[k],'Du hast minus gerechnet. Rückwärts von mal ist geteilt.'],[m.A*m[k],'Du hast mal gerechnet. Rückwärts von mal ist geteilt.']].concat(wr?wr(m):[])});}
   const FA_R='{A} = {a} · {b}',FA_H='{A} = {a} · {h}',FA_T='{A} = ({a} + {c}) · {h} : 2',FA_D='{A} = {g} · {h} : 2',FU4='{U} = 4 · {a}';
   const W_BDURCH=m=>[[m.A/m.b,'Du hast durch die schräge Seite {b} geteilt. Zur Fläche gehören {a} und {h}.']];
-  const X_AU={z:'a',g:'U',f:FU4,u:'{a} = {U} : 4',st:['{U} : 4'],wr:m=>[[m.U/2,'Teile durch 4, nicht durch 2: Alle vier Seiten sind gleich lang.']]};
+  const X_AU={z:'a',g:'U',f:FU4,u:'{a} = {U} : 4',st:['{U} : 4'],wr:m=>[[m.U*4,'Du hast mal 4 gerechnet. Rückwärts heisst es geteilt durch 4.'],[m.U/2,'Teile durch 4, nicht durch 2: Alle vier Seiten sind gleich lang.']]};
   const SP={
     quadrat:{
       U:sp('quadrat',{z:'U',g:'a',f:FU4,st:['4 · {a}'],wr:m=>[[m.A,TF.A],[2*m.a,TF.zwei]]}),
@@ -549,19 +569,19 @@ const TOPIC=(function(){
     },
     parallelogramm:{
       U:sp('para',{z:'U',g:'ab',x:'h',f:F_RU,st:S_RU,wr:m=>[[m.A,TF.A],[m.a+m.b,TF.zwei],[2*m.a+2*m.h,'Für den Umfang brauchst du die Seite {b}, nicht die Höhe.'],[m.a+m.b+m.h,'Die Höhe gehört nicht zum Umfang.']]}),
-      A:sp('para',{z:'A',g:'ah',x:'b',f:FA_H,st:['{a} · {h}'],wr:m=>[[m.a*m.b,TF.schraeg],[m.U,TF.U],[m.a*m.h/2,'«Durch 2» braucht es hier nicht. Das gilt zum Beispiel beim Dreieck.']]}),
+      A:sp('para',{z:'A',g:'ah',x:'b',f:FA_H,st:['{a} · {h}'],wr:m=>[[m.a*m.b,TF.schraeg],[m.b*m.h,'Die Höhe {h} gehört zur Seite {a}, nicht zur Seite {b}.'],[m.U,TF.U],[m.a*m.h/2,'«Durch 2» braucht es hier nicht. Das gilt zum Beispiel beim Dreieck.'],[2*m.a+2*m.h,'Du hast alles zusammengezählt. Für die Fläche rechnest du {a} mal {h}.']]}),
       hA:Object.assign(durch('para','h','a',FA_H,W_BDURCH),{x:'b'}),
       aA:Object.assign(durch('para','a','h',FA_H,W_BDURCH),{x:'b'}),
       bU:sp('para',X_BU)
     },
     rhombus:{
       U:sp('rhoH',{z:'U',g:'a',x:'h',f:FU4,st:['4 · {a}'],wr:m=>[[m.A,TF.A],[2*m.a,TF.zwei],[2*m.a+2*m.h,'Die Höhe gehört nicht zum Umfang. Alle vier Seiten sind gleich lang.']]}),
-      A:sp('rhoH',{z:'A',g:'ah',f:FA_H,st:['{a} · {h}'],wr:m=>[[m.a*m.a,TF.schraeg],[m.U,TF.U]]}),
+      A:sp('rhoH',{z:'A',g:'ah',f:FA_H,st:['{a} · {h}'],wr:m=>[[m.a*m.a,TF.schraeg],[m.U,TF.U],[m.a*m.h/2,'«Durch 2» braucht es hier nicht. Das gilt nur mit den Diagonalen: {e} · {f} : 2.']]}),
       hA:durch('rhoH','h','a',FA_H),
       aA:durch('rhoH','a','h',FA_H),
       aU:sp('rhoH',X_AU),
       AU:sp('rhoH',{z:'A',g:'Uh',f:FA_H,vor:['{a} = {U} : 4','a'],st:['{a} · {h}'],wr:m=>[[m.a,'Das ist erst die Seite {a}. Rechne damit die Fläche aus.'],[m.U*m.h,'Rechne zuerst die Seite aus: {a} = {U} : 4.']]}),
-      A2:sp('rhoD',X_EF[0]),A2a:sp('rhoP',Object.assign({},X_EF[0],{x:'a'})),U2:sp('rhoP',{z:'U',g:'a',x:'ef',f:FU4,st:['4 · {a}'],wr:m=>[[m.A,TF.A],[2*m.a,TF.zwei],[m.e+m.f,'Die Diagonalen gehören nicht zum Umfang.']]}),
+      A2:sp('rhoD',X_EF[0]),A2a:sp('rhoP',Object.assign({},X_EF[0],{x:'a'})),U2:sp('rhoP',{z:'U',g:'a',x:'ef',f:FU4,st:['4 · {a}'],wr:m=>[[m.A,TF.A],[2*m.a,TF.zwei],[m.e+m.f,'Die Diagonalen gehören nicht zum Umfang.'],[m.e*m.f,'Die Diagonalen gehören nicht zum Umfang.']]}),
       fA:sp('rhoD',X_EF[1]),eA:sp('rhoD',X_EF[2])
     },
     drachen:{
@@ -570,7 +590,7 @@ const TOPIC=(function(){
     },
     trapez:{
       A:sp('trapA',{z:'A',g:'ach',f:FA_T,st:['({a} + {c}) · {h} : 2',m=>(m.a+m.c)+' · '+m.h+' : 2',m=>(m.a+m.c)*m.h+' : 2'],
-        wr:m=>[[(m.a+m.c)*m.h,TF.halb],[m.U,TF.U],[m.a*m.h,'Du hast nur mit {a} gerechnet. Du brauchst beide parallelen Seiten: {a} + {c}.'],[m.c*m.h,'Du hast nur mit {c} gerechnet. Du brauchst beide parallelen Seiten: {a} + {c}.'],[(m.a+m.c)*m.b/2,TF.schraeg],[m.a+m.c*m.h/2,'Rechne zuerst die Klammer aus.']]}),
+        wr:m=>[[(m.a+m.c)*m.h,TF.halb],[m.U,TF.U],[m.a*m.h,'Du hast nur mit einer parallelen Seite gerechnet. Du brauchst beide: {a} + {c}.'],[m.c*m.h,'Du hast nur mit einer parallelen Seite gerechnet. Du brauchst beide: {a} + {c}.'],[(m.a+m.c)*m.b/2,TF.schraeg],[m.a+m.c*m.h/2,'Rechne zuerst die Klammer aus.']]}),
       U:sp('trapU',{z:'U',g:'abcd',f:'{U} = {a} + {b} + {c} + {d}',st:['{a} + {b} + {c} + {d}'],wr:m=>[[m.A,TF.A],[m.a+m.b+m.c,'Es fehlt eine Seite. Zähle alle vier Seiten zusammen.'],[m.a+m.b+m.c+m.d+m.h,'Die Höhe gehört nicht zum Umfang.'],[m.a+m.c,'Zähle alle vier Seiten zusammen.']]}),
       hA:sp('trapA',{z:'h',g:'Aac',f:FA_T,u:'{h} = 2 · {A} : ({a} + {c})',st:['2 · {A} : ({a} + {c})',m=>2*m.A+' : '+(m.a+m.c)],wr:m=>[[m.A/(m.a+m.c),TF.doppel]]}),
       cA:sp('trapA',{z:'c',g:'Aah',f:FA_T,u:'{c} = 2 · {A} : {h} − {a}',st:['2 · {A} : {h} − {a}',m=>2*m.A+' : '+m.h+' − '+m.a,m=>2*m.A/m.h+' − '+m.a],wr:m=>[[2*m.A/m.h,'Das ist {a} + {c} zusammen. Zieh {a} noch ab.'],[m.A/m.h,TF.doppel]]}),
@@ -585,11 +605,24 @@ const TOPIC=(function(){
     }
   };
   /* Trapez, bei dem auch die Schenkel beschriftet sind (schräge Seite als Falle) */
+  SP.drachen.fk=Object.assign({},SP.drachen.fA,{q:'rhoK'});SP.rhombus.fk=Object.assign({},SP.rhombus.fA,{q:'rhoK'});
   SP.trapez.Av=Object.assign({},SP.trapez.A,{q:'trapV',x:'bd'});
   SP.trapez.Uv=Object.assign({},SP.trapez.U,{q:'trapV',x:'h'});
 
+  /* Dreiecke gezeichnet */
+  const TD={R:'Das ist die Fläche des Rechtecks. Das Dreieck ist halb so gross.',P:'Das ist die Fläche des Parallelogramms. Das Dreieck ist halb so gross.'};
+  function halb(k,q){return sp(q,{z:'D',g:k,f:'{D} = {'+k+'} : 2',st:['{'+k+'} : 2'],wr:m=>[[m[k],TD[k]],[2*m[k],'Das Dreieck ist kleiner. Teile durch 2, nicht mal 2.']]});}
+  function ganz(k,q){return sp(q,{z:k,g:'gh',f:'{'+k+'} = {g} · {h}',st:['{g} · {h}'],wr:m=>[[m.D,'Das ist schon die Fläche des Dreiecks.'],[2*(m.g+m.h),TF.U],[m.g+m.h,TF.plus]]});}
+  const SD={
+    DR:halb('R','dRR'),DP:halb('P','dRP'),R:ganz('R','dRR'),P:ganz('P','dRP'),
+    RD:sp('dRR',{z:'R',g:'D',f:'{D} = {R} : 2',u:'{R} = 2 · {D}',st:['2 · {D}'],wr:m=>[[m.D/2,'Das Rechteck ist grösser als das Dreieck. Rechne mal 2.'],[m.D,'So gross ist das Dreieck. Das Rechteck ist doppelt so gross.']]}),
+    Ar:Object.assign({},SP.dreieck.A,{q:'dRe'}),Ai:Object.assign({},SP.dreieck.A,{q:'dIn',x:''}),As:Object.assign({},SP.dreieck.A,{q:'dSp'}),Aa:Object.assign({},SP.dreieck.A,{q:'dAu'}),
+    hi:Object.assign({},SP.dreieck.hA,{q:'dIn'}),gi:Object.assign({},SP.dreieck.gA,{q:'dIn'}),hs:Object.assign({},SP.dreieck.hA,{q:'dSp',x:'a'}),gs:Object.assign({},SP.dreieck.gA,{q:'dSp',x:'a'}),
+    U:Object.assign({},SP.dreieck.U,{q:'dU'}),cU:Object.assign({},SP.dreieck.cU,{q:'dU'})
+  };
+
   /* ---------- Darstellung von Zahlen, Rechenweg, Fehlersuche ---------- */
-  function mass(k,m,E){return m[k]+' '+E+(k==='A'?'²':'');}
+  function mass(k,m,E){return m[k]+' '+E+('ADRP'.includes(k)?'²':'');}
   function weg(s,m,E,voll){
     let r=['Formel: '+fo(s.f)];
     if(s.vor){r.push('Zuerst: '+fo(s.vor[0])+' = '+ein(s.vor[0].split(' = ')[1],m)+' = '+m[s.vor[1]]);}
@@ -599,9 +632,20 @@ const TOPIC=(function(){
       r.push((i===0?'Einsetzen: ':'Ausrechnen: ')+BU[s.z]+' = '+e+(last?' = '+(voll?'<b>'+mass(s.z,m,E)+'</b>':'?'):''));});
     return r.join('<br>');
   }
+  /* nur die Masse behalten, die in der Aufgabe stehen (und Umfang/Fläche, wenn sie sich daraus berechnen lassen): Sonst passen die Fehlerhinweise nicht */
+  const AUS={quadrat:{U:['a'],A:['a']},rechteck:{U:['ab'],A:['ab']},parallelogramm:{U:['ab'],A:['ah']},rhombus:{U:['a'],A:['ah','ef']},drachen:{U:['ab'],A:['ef']},trapez:{U:['abcd'],A:['ach']},dreieck:{U:['abc'],A:['gh']}};
+  function sichtbar(fig,s,m,keys){
+    let k=keys+s.z+(s.vor?s.vor[1]:''),v={};
+    for(const q in m)if(q==='o'||q==='hz'||k.includes(q)||(AUS[fig][q]&&AUS[fig][q].some(x=>x.split('').every(y=>k.includes(y)))))v[q]=m[q];
+    if(m.h&&!v.h)v.hz=m.h;   /* nur für die Zeichnung */
+    return v;
+  }
+  /* kein typischer Fehler ergibt zufällig die richtige Zahl, und keine Zahl passt zu zwei verschiedenen Hinweisen */
+  function klar(s,m){let w=s.wr(m).filter(x=>Number.isFinite(x[0]));return !w.some((x,i)=>x[0]===m[s.z]||w.some((y,j)=>j>i&&y[0]===x[0]&&y[1]!==x[1]));}
+  function masse(fig,s,l,keys,ok){return suche(()=>{let v=sichtbar(fig,s,GEN[s.q](l+1),keys);return (!ok||ok(v))&&klar(s,v)&&v;});}
   function fehler(s,m,v){if(v===m[s.z])return '';let w=s.wr(m).find(x=>x[0]===v&&x[0]!==m[s.z]);return w?fo(w[1]):'';}
   /* «24», «24 cm», «1'200», «24,0» → Zahl; sonst NaN */
-  function zahlVon(raw){let s=String(raw==null?'':raw).trim().toLowerCase().replace(/^[a-z]\s*=\s*/,'').replace(/\s*(mm|cm|dm|km|m)\s*[²2]?$/,'').replace(/['’\s]/g,'').replace(',','.');return /^-?\d+(\.\d+)?$/.test(s)?parseFloat(s):NaN;}
+  function zahlVon(raw){let s=String(raw==null?'':raw).trim().toLowerCase().replace(/^[a-z]?\s*=\s*/,'').replace(/\s*(mm|cm|dm|km|m)\s*\^?[²2]?$/,'').replace(/\.$/,'').replace(/['’\s]/g,'').replace(',','.');return /^-?\d+(\.\d+)?$/.test(s)?parseFloat(s):NaN;}
 
   /* ---------- Zeichnung ---------- */
   function geo(fig,m){
@@ -609,20 +653,20 @@ const TOPIC=(function(){
     if(fig==='quadrat')return {p:[[0,0],[m.a,0],[m.a,m.a],[0,m.a]],s:{a:0},r:[0,1,2,3]};
     if(fig==='rechteck')return {p:[[0,0],[m.a,0],[m.a,m.b],[0,m.b]],s:{a:0,b:1},r:[0,1,2,3]};
     if(m.e){let e=m.e,f=m.f,x=fig==='drachen'?e*0.32:e/2;return {p:[[x,-f/2],[e,0],[x,f/2],[0,0]],s:{a:0},dia:x};}
-    if(fig==='parallelogramm'||fig==='rhombus')return {p:[[0,0],[m.a,0],[m.a+m.o,m.h],[m.o,m.h]],s:{a:0,b:1},hx:m.o,hh:m.h};
+    if(fig==='parallelogramm'||fig==='rhombus')return {p:[[0,0],[m.a,0],[m.a+m.o,m.h||m.hz],[m.o,m.h||m.hz]],s:{a:0,b:1},hx:m.o,hh:m.h};
     if(fig==='drachen'){let q=m.a*0.8,x=Math.sqrt(m.a*m.a-q*q),y=Math.sqrt(m.b*m.b-q*q);return {p:[[x,-q],[x+y,0],[x,q],[0,0]],s:{b:0,a:3}};}
     if(fig==='trapez')return {p:[[0,0],[m.a,0],[m.o+m.c,m.h||m.hz],[m.o,m.h||m.hz]],s:{a:0,b:1,c:2,d:3},hx:m.o,hh:m.h};
   }
   const BR=9.6;   /* geschätzte Zeichenbreite bei Schrift 17 fett */
-  function zeichne(fig,m,E,zeig,ges){
+  function zeichne(fig,m,E,zeig,ges,nur){
     let G=geo(fig,m),xs=G.p.map(p=>p[0]),ys=G.p.map(p=>p[1]),x0=Math.min(...xs),y1=Math.max(...ys);
     let k=Math.min(230/(Math.max(...xs)-x0),165/(y1-Math.min(...ys)));
     let T=p=>[(p[0]-x0)*k,(y1-p[1])*k],P=G.p.map(T),out='',box=[];
-    let sieht=q=>zeig.includes(q)||ges===q;
+    let sieht=q=>zeig.includes(q)||ges===q||nur===q;
     let bb=[Math.min(...P.map(p=>p[0])),0,Math.max(...P.map(p=>p[0])),Math.max(...P.map(p=>p[1]))];
     let line=(a,b,col,dash)=>'<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke="'+col+'" stroke-width="2.2"'+(dash?' stroke-dasharray="6 5"':'')+'/>';
     let ecke=(p,u,v)=>{let s=11;return '<path d="M'+(p[0]+u[0]*s).toFixed(1)+','+(p[1]+u[1]*s).toFixed(1)+' l'+(v[0]*s).toFixed(1)+','+(v[1]*s).toFixed(1)+' l'+(-u[0]*s).toFixed(1)+','+(-u[1]*s).toFixed(1)+'" fill="none" stroke="#c62828" stroke-width="1.8"/>';};
-    let txt=q=>BU[q]+' = '+(ges===q?'?':mass(q,m,E));
+    let txt=q=>nur===q?BU[q]:BU[q]+' = '+(ges===q?'?':mass(q,m,E));
     let text=(q,x,y,anc,col)=>{let s=txt(q),w=s.length*BR,l=anc==='start'?x:anc==='end'?x-w:x-w/2;box.push({q:q,x:l,y:y-14,w:w,h:18});
       out+='<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" font-size="17" font-weight="bold" text-anchor="'+anc+'" fill="'+(ges===q?'#c62828':col)+'">'+s+'</text>';};
     out+='<polygon points="'+P.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'" fill="#dfe9fb" stroke="#1b2733" stroke-width="2.6" stroke-linejoin="round"/>';
@@ -660,38 +704,127 @@ const TOPIC=(function(){
     return '<svg viewBox="'+v.map(z=>z.toFixed(1)).join(' ')+'" width="'+Math.round(v[2])+'" style="max-width:100%;height:auto;display:block;margin:0 auto">'+out+'</svg>';
   }
 
+  /* Dreieck zeichnen. o: rot (gedreht), rahmen ('R' Rechteck, 'P' Parallelogramm), zeig, ges.
+     Beschriftungen werden so gesetzt, dass sie keine Linie und keine andere Beschriftung berühren; sonst wird neu gedreht. */
+  function zeichneD(m,E,o){
+    let U=m.c!==undefined,gr=U?m.c:m.g,hh=U?m.hz:m.h,sieht=q=>(o.zeig.includes(q)&&m[q]!==undefined)||o.ges===q;
+    let txt=q=>BU[q]+' = '+(o.ges===q?'?':mass(q,m,E));
+    let versuch=(w,sp)=>{
+      let R=p=>{let x=p[0]*sp,y=-p[1];return [x*Math.cos(w)-y*Math.sin(w),x*Math.sin(w)+y*Math.cos(w)];};
+      let roh={G:[0,0],H:[gr,0],S:[m.o,hh],F:[m.o,0]};
+      if(o.rahmen==='R'){roh.X=[0,hh];roh.Y=[gr,hh];}
+      if(o.rahmen==='P'){roh.Y=[gr+m.o,hh];roh.Z=[gr+m.o,0];}
+      let Q={};for(const k in roh)Q[k]=R(roh[k]);
+      let v=Object.values(Q),x0=Math.min(...v.map(p=>p[0])),y0=Math.min(...v.map(p=>p[1]));
+      let k=Math.min(265/(Math.max(...v.map(p=>p[0]))-x0),180/(Math.max(...v.map(p=>p[1]))-y0));
+      for(const n in Q)Q[n]=[(Q[n][0]-x0)*k,(Q[n][1]-y0)*k];
+      let seg=[],box=[],out='',ok=true;
+      let linie=(a,b,col,dash)=>{seg.push([a,b]);return '<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke="'+col+'" stroke-width="2.2"'+(dash?' stroke-dasharray="6 5"':'')+'/>';};
+      let poly=(L,fill)=>'<polygon points="'+L.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'" fill="'+fill+'" stroke="#1b2733" stroke-width="2.4" stroke-linejoin="round"/>';
+      let ecke=(p,a,b)=>{let u=unit(p,a),z=unit(p,b),s=11;return '<path d="M'+(p[0]+u[0]*s).toFixed(1)+','+(p[1]+u[1]*s).toFixed(1)+' l'+(z[0]*s).toFixed(1)+','+(z[1]*s).toFixed(1)+' l'+(-u[0]*s).toFixed(1)+','+(-u[1]*s).toFixed(1)+'" fill="none" stroke="#c62828" stroke-width="1.8"/>';};
+      let mitte=centroid([Q.G,Q.H,Q.S]);
+      if(o.rahmen==='R')out+=poly([Q.G,Q.H,Q.Y,Q.X],'#f4f7fd');
+      if(o.rahmen==='P')out+=poly([Q.G,Q.H,Q.Y,Q.S],'#f4f7fd');
+      out+=poly([Q.G,Q.H,Q.S],o.rahmen?'#9dbcf5':'#dfe9fb');
+      [[Q.G,Q.H],[Q.H,Q.S],[Q.S,Q.G]].forEach(s=>seg.push(s));
+      if(o.rahmen==='R'){seg.push([Q.H,Q.Y],[Q.Y,Q.X],[Q.X,Q.G]);out+=ecke(Q.G,Q.H,Q.X)+ecke(Q.H,Q.G,Q.Y);}
+      if(o.rahmen==='P')seg.push([Q.H,Q.Y],[Q.Y,Q.S]);
+      /* Höhe */
+      let hoehe=null;
+      if(!U&&sieht('h')){
+        let L='#7b1fa2';
+        if(o.rahmen==='R')hoehe=[Q.H,Q.Y];
+        else if(o.rahmen==='P'){hoehe=[Q.Z,Q.Y];out+=linie(Q.H,Q.Z,'#90a4ae',1)+linie(Q.Z,Q.Y,L,1)+ecke(Q.Z,Q.H,Q.Y);}
+        else if(m.o===0){hoehe=[Q.F,Q.S];out+=linie(Q.G,Q.S,L)+ecke(Q.G,Q.H,Q.S);}
+        else{hoehe=[Q.F,Q.S];if(m.o>gr)out+=linie(Q.H,Q.F,'#90a4ae',1);out+=linie(Q.F,Q.S,L,1)+ecke(Q.F,Q.G,Q.S);}
+      }
+      /* Beschriftung neben der Strecke a–b, Seite s (+1/−1), an der Stelle t */
+      let setze=(q,a,b,seiten,stellen,col)=>{
+        let s=txt(q),bw=s.length*BR,u=unit(a,b);
+        for(const t of stellen)for(const sg of seiten){
+          let n=[-u[1]*sg,u[0]*sg],d=7+Math.abs(n[0])*bw/2+Math.abs(n[1])*9,cx=a[0]+(b[0]-a[0])*t+n[0]*d,cy=a[1]+(b[1]-a[1])*t+n[1]*d,B={q:q,x:cx-bw/2,y:cy-9,w:bw,h:18};
+          if(box.some(c=>B.x<c.x+c.w+4&&c.x<B.x+B.w+4&&B.y<c.y+c.h+2&&c.y<B.y+B.h+2))continue;
+          if(seg.some(z=>{for(let i=0;i<=40;i++){let x=z[0][0]+(z[1][0]-z[0][0])*i/40,y=z[0][1]+(z[1][1]-z[0][1])*i/40;if(x>B.x-2&&x<B.x+B.w+2&&y>B.y-1&&y<B.y+B.h+1)return true;}return false;}))continue;
+          box.push(B);out+='<text x="'+cx.toFixed(1)+'" y="'+(cy+6).toFixed(1)+'" font-size="17" font-weight="bold" text-anchor="middle" fill="'+(o.ges===q?'#c62828':col)+'">'+s+'</text>';return;
+        }
+        ok=false;
+      };
+      let aussen=(a,b)=>{let u=unit(a,b);return ((a[0]+b[0])/2-mitte[0])*-u[1]+((a[1]+b[1])/2-mitte[1])*u[0]>0?[1]:[-1];};
+      let S=[0.5,0.42,0.58,0.35,0.65],blau='#0d47a1';
+      if(U){setze('c',Q.G,Q.H,aussen(Q.G,Q.H),S,blau);setze('a',Q.H,Q.S,aussen(Q.H,Q.S),S,blau);setze('b',Q.S,Q.G,aussen(Q.S,Q.G),S,blau);}
+      else{
+        if(sieht('g'))setze('g',Q.G,Q.H,aussen(Q.G,Q.H),S,blau);
+        if(hoehe)setze('h',hoehe[0],hoehe[1],m.o===0||o.rahmen||m.o>gr?aussen(hoehe[0],hoehe[1]):[1,-1],m.o===0||o.rahmen||m.o>gr?S:[0.4,0.3,0.22,0.16,0.5],'#7b1fa2');
+        if(sieht('a')){let e=m.o===0?[Q.H,Q.S]:[Q.G,Q.S];setze('a',e[0],e[1],aussen(e[0],e[1]),S,blau);}
+      }
+      return ok&&{out:out,box:box,P:[Q.G,Q.H,Q.S],seg:seg};
+    };
+    let z=null;for(let i=0;i<60&&!z;i++)z=versuch(o.rot?rf(0.35,2*Math.PI-0.35):0,Math.random()<0.5?1:-1);
+    if(!z)return null;
+    let bb=[Math.min(...z.box.map(b=>b.x),...z.seg.flat().map(p=>p[0])),Math.min(...z.box.map(b=>b.y),...z.seg.flat().map(p=>p[1])),Math.max(...z.box.map(b=>b.x+b.w),...z.seg.flat().map(p=>p[0])),Math.max(...z.box.map(b=>b.y+b.h),...z.seg.flat().map(p=>p[1]))];
+    let v=[bb[0]-6,bb[1]-6,bb[2]-bb[0]+12,bb[3]-bb[1]+12];zeichne.info={P:z.P,box:z.box,v:v};
+    return '<svg viewBox="'+v.map(x=>x.toFixed(1)).join(' ')+'" width="'+Math.round(v[2])+'" style="max-width:100%;height:auto;display:block;margin:0 auto">'+z.out+'</svg>';
+  }
+
   /* ---------- Aufgaben ---------- */
   const EINH=['cm','cm','m','mm'];
   function reihe(s){return s.split('').sort((x,y)=>'abcdghefUA'.indexOf(x)-'abcdghefUA'.indexOf(y));}
   function fragSatz(fig,z){return z==='U'?'Berechne den Umfang '+FG[fig]+'.':z==='A'?'Berechne die Fläche '+FG[fig]+'.':(z==='h'?'Wie lang ist die Höhe '+BU.h+' ':z==='e'||z==='f'?'Wie lang ist die Diagonale '+BU[z]+' ':z==='g'?'Wie lang ist die Grundlinie '+BU.g+' ':'Wie lang ist die Seite '+BU[z]+' ')+FG[fig]+'?';}
-  function gesucht(z,E){return '<div class="fz-ges">'+BU[z]+' = ? '+E+(z==='A'?'²':'')+'</div>';}
+  function gesucht(z,E){return '<div class="fz-ges">'+BU[z]+' = ? '+E+('ADRP'.includes(z)?'²':'')+'</div>';}
   function zahlAufg(cat,l,fig,s,m,E,html){
     let t={cat:cat,level:l,kind:'num',shape:fig,s:s,m:m,E:E,answer:m[s.z],html:html};
-    t.solText=mass(s.z,m,E);t.text=fig+s.z+s.g+JSON.stringify(m)+E;return t;
+    t.solText=mass(s.z,m,E);t.text=fig+s.z+s.g+JSON.stringify(m,(k,v)=>k==='o'||k==='hz'?undefined:v)+E;return t;
   }
   /* Kategorie A: Figur gezeichnet */
   function tZeichnung(l,fig,key){
-    let s=SP[fig][key],m=GEN[s.q](l+1),E=pick(EINH),zeig=(s.g+s.x).replace(/[UA]/g,'');
+    let s=SP[fig][key],m=masse(fig,s,l,s.g+s.x),E=pick(EINH),zeig=(s.g+s.x).replace(/[UA]/g,'');
     let geg=reihe(s.g).filter(k=>k==='U'||k==='A').map(k=>(k==='U'?'Umfang ':'Fläche ')+BU[k]+' = '+mass(k,m,E)).join(', ');
-    return zahlAufg('ufzeichnung',l,fig,s,m,E,headQ(fragSatz(fig,s.z))+(geg?'<div class="fz-geg">'+geg+'</div>':'')+'<div class="fz-fig fz-uf">'+zeichne(fig,m,E,zeig,s.z)+'</div>'+gesucht(s.z,E));
+    return zahlAufg('ufzeichnung',l,fig,s,m,E,headQ(fragSatz(fig,s.z))+(geg?'<div class="fz-geg">'+geg+'</div>':'')+'<div class="fz-fig fz-uf">'+zeichne(fig,m,E,zeig,s.z,s.vor&&s.vor[1])+'</div>'+gesucht(s.z,E));
   }
+  /* Kategorie Dreiecke (gezeichnet). o: rot, rahmen, zwei (zuerst Rechteck/Parallelogramm, dann Dreieck) */
+  function tDreieck(l,key,o){
+    o=o||{};let s=SD[key],E=pick(EINH),m,svg,zeig=(s.g+s.x).replace(/[UADRP]/g,'');
+    for(let i=0;i<50&&!svg;i++){m=suche(()=>{let v=GEN[s.q](l+1);return klar(s,v)&&v;});svg=zeichneD(m,E,{rot:o.rot,rahmen:o.rahmen,zeig:zeig,ges:s.z});}
+    let fig='<div class="fz-fig fz-uf">'+svg+'</div>',W=o.rahmen==='P'?'Parallelogramms':'Rechtecks';
+    if(o.zwei){
+      let rows=[{s:s,m:m},{s:SD['D'+o.rahmen],m:m}];
+      let q=headQ('Berechne die Fläche des '+W+' und dann die Fläche des blauen Dreiecks.')+fig;
+      let felder=inp=>rows.map((r,i)=>'<div class="fz-zwei">'+BU[r.s.z]+' = '+(inp?'<input class="fz-num" data-i="'+i+'" autocomplete="off" maxlength="12" aria-label="'+BU[r.s.z]+'">':'?')+' '+E+'²</div>').join('');
+      return {cat:'dreiecke',level:l,kind:'tab',shape:'dreieck',rows:rows,E:E,interactive:true,noInput:true,state:{},answer:m[s.z]+' / '+m.D,zwei:true,rahmen:o.rahmen,solText:rows.map(r=>BU[r.s.z]+' = '+mass(r.s.z,m,E)).join(', '),
+        text:'zwei'+key+m.g+'x'+m.h+E,html:q+felder(true),viewHtml:q+felder(false)};
+    }
+    let frage=s.z==='D'?'Wie gross ist die Fläche des blauen Dreiecks?':s.z==='R'?'Wie gross ist die Fläche des Rechtecks?':fragSatz('dreieck',s.z);
+    let geg=s.g.split('').filter(k=>'UADRP'.includes(k)).map(k=>(k==='U'?'Umfang U':k==='A'?'Fläche A':BU[k]+(k==='D'?' (blau)':''))+' = '+mass(k,m,E)).join(', ');
+    let t=zahlAufg('dreiecke',l,'dreieck',s,m,E,headQ(frage)+(geg?'<div class="fz-geg">'+geg+'</div>':'')+fig+gesucht(s.z,E));
+    t.rahmen=o.rahmen;t.text+=key;return t;
+  }
+  /* Bild zur Hilfe: Das Dreieck ist die Hälfte vom Rechteck (Höhe innen) oder vom Parallelogramm (Höhe ausserhalb) */
+  function halbBild(t){
+    let m=t.m||t.rows[0].m;if(m.g===undefined)return '';
+    let par=t.rahmen==='P'||(!t.rahmen&&m.o>m.g),x=par?150:m.o===0?20:70;
+    let tri='<polygon points="20,75 130,75 '+(par?'60,12':x+',12')+'" fill="#9dbcf5" stroke="#1b2733" stroke-width="2"/>';
+    let fr=par?'<polygon points="20,75 130,75 170,12 60,12" fill="#f4f7fd" stroke="#1b2733" stroke-width="2"/>':'<rect x="20" y="12" width="110" height="63" fill="#f4f7fd" stroke="#1b2733" stroke-width="2"/>';
+    return '<div class="fz-help fz-halb"><svg viewBox="10 5 170 78" width="170">'+fr+tri+'</svg><span>'+halbSatz(par)+'</span></div>';
+  }
+  function halbSatz(par){return 'Das Dreieck ist halb so gross wie das '+(par?'Parallelogramm':'Rechteck')+' mit gleicher Grundlinie und gleicher Höhe.';}
   /* Kategorie B: nur Zahlen */
   const HIN={parallelogramm:'{h} ist die Höhe zur Seite {a}.',trapez:'{a} und {c} sind parallel.',dreieck:'{h} ist die Höhe zur Grundlinie {g}.'};
   function hinweis(fig,keys){
     if(/[ef]/.test(keys))return fo('{e} und {f} sind die Diagonalen.');
+    if(fig==='drachen')return fo('{a} und {b} sind die zwei Seitenlängen. Jede kommt zweimal vor.');
     if(fig==='rhombus')return keys.includes('h')?fo('{h} ist die Höhe zur Seite {a}.'):'';
-    if(fig==='parallelogramm'||fig==='dreieck')return keys.includes('h')?fo(HIN[fig]):'';
+    if(fig==='parallelogramm'||fig==='dreieck')return keys.includes('h')?fo(HIN[fig]+(fig==='dreieck'&&keys.includes('a')?' {a} ist eine andere Seite.':'')):'';
     return HIN[fig]?fo(HIN[fig]):'';
   }
   function tZahlen(l,fig,key){
-    let s=SP[fig][key],m=GEN[s.q](l+1),E=pick(EINH),ks=reihe(s.g+s.x);
+    let s=SP[fig][key],m=masse(fig,s,l,s.g+s.x),E=pick(EINH),ks=reihe(s.g+s.x);
     return zahlAufg('ufformeln',l,fig,s,m,E,headQ(fragSatz(fig,s.z),hinweis(fig,ks.join('')+s.z))+'<div class="fz-geg">'+ks.map(k=>'<span>'+BU[k]+' = '+mass(k,m,E)+'</span>').join('')+'</div>'+gesucht(s.z,E));
   }
   /* Tabelle: zwei Zeilen, pro Zeile eine Lücke */
   const TAB={rechteck:'abUA',parallelogramm:'abhUA',rhombus:'ahUA',drachen:'efA',trapez:'achA',dreieck:'ghA'};
   function tTabelle(l,fig,keys){
     let cols=TAB[fig].split(''),E=pick(EINH),rows=keys.map(k=>({s:SP[fig][k],m:null}));
-    do{rows.forEach(r=>{r.m=GEN[r.s.q](l+1);});}while(JSON.stringify(rows[0].m)===JSON.stringify(rows[1].m));
+    do{rows.forEach(r=>{r.m=masse(fig,r.s,l,TAB[fig]);});}while(JSON.stringify(rows[0].m)===JSON.stringify(rows[1].m));
     let tab=inp=>'<table class="fz-tab"><tr>'+cols.map(c=>'<th>'+BU[c]+' <small>in '+E+(c==='A'?'²':'')+'</small></th>').join('')+'</tr>'
       +rows.map((r,i)=>'<tr>'+cols.map(c=>'<td>'+(c===r.s.z?(inp?'<input class="fz-num" data-i="'+i+'" autocomplete="off" maxlength="12" aria-label="'+BU[c]+' in Zeile '+(i+1)+'">':'<b>?</b>'):r.m[c])+'</td>').join('')+'</tr>').join('')+'</table>';
     let q=headQ('Ergänze die Tabelle.',FN[fig]+(hinweis(fig,cols.join(''))?': '+hinweis(fig,cols.join('')):''));
@@ -703,32 +836,34 @@ const TOPIC=(function(){
     quadrat:{U:['4 · {a}','{a} · {a}','2 · {a}','{a} + 4'],A:['{a} · {a}','4 · {a}','2 · {a}','{a} · {a} : 2']},
     rechteck:{U:['2 · {a} + 2 · {b}','{a} · {b}','{a} + {b}','2 · {a} · {b}'],A:['{a} · {b}','2 · {a} + 2 · {b}','{a} + {b}','{a} · {b} : 2']},
     parallelogramm:{U:['2 · {a} + 2 · {b}','{a} · {h}','2 · {a} + 2 · {h}','{a} + {b}'],A:['{a} · {h}','{a} · {b}','2 · {a} + 2 · {b}','{a} · {h} : 2']},
-    rhombus:{U:['4 · {a}','{a} · {h}','2 · {a}','{a} + {h}'],A:['{e} · {f} : 2','{e} · {f}','4 · {a}','{e} + {f}']},
+    rhombus:{U:['4 · {a}','{a} · {h}','2 · {a}','{a} + {h}'],A:['{e} · {f} : 2','{e} · {f}','4 · {a}','{e} + {f}'],H:['{a} · {h}','{a} · {a}','4 · {a}','{a} · {h} : 2']},
     drachen:{U:['2 · {a} + 2 · {b}','{a} + {b}','{e} · {f} : 2','{e} + {f}'],A:['{e} · {f} : 2','{e} · {f}','2 · {a} + 2 · {b}','{e} + {f}']},
     trapez:{U:['{a} + {b} + {c} + {d}','({a} + {c}) · {h} : 2','{a} + {c} + {h}','2 · {a} + 2 · {c}'],A:['({a} + {c}) · {h} : 2','({a} + {c}) · {h}','{a} · {h}','{a} + {b} + {c} + {d}']},
     dreieck:{U:['{a} + {b} + {c}','{g} · {h} : 2','{a} · {b} · {c}','{g} + {h}'],A:['{g} · {h} : 2','{g} · {h}','{a} + {b} + {c}','{g} + {h}']}
   };
   const WARUM={U:'Der Umfang ist einmal rundherum: Alle Seiten zusammenzählen.',quadrat:'Die Fläche des Quadrats ist Seite mal Seite.',rechteck:'Die Fläche des Rechtecks ist Länge mal Breite.',parallelogramm:'Die Fläche des Parallelogramms ist Grundlinie mal Höhe.',
-    rhombus:'Die Diagonalen bilden ein Rechteck, das doppelt so gross ist wie der Rhombus (Raute). Darum «durch 2».',drachen:'Die Diagonalen bilden ein Rechteck, das doppelt so gross ist wie das Drachenviereck. Darum «durch 2».',
+    rhombusH:'Die Fläche des Rhombus ist Seite mal Höhe.',rhombus:'Ein Rechteck mit den Seiten e und f ist doppelt so gross wie der Rhombus. Darum «durch 2».',drachen:'Ein Rechteck mit den Seiten e und f ist doppelt so gross wie das Drachenviereck. Darum «durch 2».',
     trapez:'Zähle die parallelen Seiten zusammen, rechne mal die Höhe und dann durch 2.',dreieck:'Ein Dreieck ist halb so gross wie ein Parallelogramm mit gleicher Grundlinie und Höhe. Darum «durch 2».'};
   const SITU=[
     ['rechteck','U','Um einen rechteckigen Garten kommt ein Zaun. Wie berechnest du die Länge des Zauns?'],
     ['rechteck','A','Ein rechteckiges Zimmer bekommt einen neuen Teppich. Wie berechnest du, wie gross der Teppich sein muss?'],
     ['rechteck','U','Du klebst eine Leiste rund um ein rechteckiges Bild. Wie berechnest du die Länge der Leiste?'],
-    ['rechteck','A','Du streichst eine rechteckige Wand. Wie berechnest du, wie gross die Wand ist?'],
+    ['rechteck','A','Du streichst eine rechteckige Wand. Wie berechnest du die Fläche der Wand?'],
     ['quadrat','U','Du läufst einmal um einen quadratischen Platz. Wie berechnest du die Länge des Weges?'],
-    ['quadrat','A','Ein quadratisches Beet wird mit Rasen bedeckt. Wie berechnest du, wie viel Rasen du brauchst?']];
-  function wahlAufg(l,fig,frage,hint,opts,hilfe,sig){
+    ['quadrat','A','Ein quadratischer Platz bekommt neuen Rasen. Wie berechnest du, wie gross die Rasenfläche ist?']];
+  function wahlAufg(kat,l,fig,frage,hint,opts,hilfe,sig){
     let o=opts.map(fo);
-    let t={cat:'ufformeln',level:l,kind:'wahl',shape:fig,interactive:true,noInput:true,state:{sel:{}},need:{n:o[0]},answer:o[0],solText:o[0],text:'wahl'+sig,hilfe:hilfe};
+    let t={cat:'ufformeln',level:l,kind:'wahl',kat:kat,shape:fig,interactive:true,noInput:true,state:{sel:{}},need:{n:o[0]},answer:o[0],solText:o[0],text:'wahl'+sig,hilfe:hilfe};
     t.html=headQ(frage,hint)+btns('one fz-wahl','n',shuffle(o));return t;
   }
   function tWahl(l,fig,z){
-    let hint=(fig==='rhombus'&&z==='A')||fig==='drachen'?hinweis(fig,'ef'):hinweis(fig,'h');
-    if(fig==='quadrat')hint=fo('{a} ist die Seite.');if(fig==='rechteck')hint=fo('{a} und {b} sind die Seiten.');
-    return wahlAufg(l,fig,'Welche Formel passt?<br>'+(z==='U'?'Umfang ':'Fläche ')+FG[fig]+': '+BU[z]+' = …',hint,WAHL[fig][z],WARUM[z==='U'?'U':fig]+'<br>'+BU[z]+' = '+fo(WAHL[fig][z][0]),fig+z);
+    let nr=z;if(z==='H')z='A';   /* H: Fläche des Rhombus mit Seite und Höhe */
+    let seiten={quadrat:'{a} ist die Seite.',rechteck:'{a} und {b} sind die Seiten.',parallelogramm:'{a} und {b} sind die Seiten. '+HIN.parallelogramm,rhombus:nr==='A'?'{e} und {f} sind die Diagonalen. {a} ist die Seite.':'{a} ist die Seite. {h} ist die Höhe dazu.',
+      drachen:'{a} und {b} sind die Seiten. {e} und {f} sind die Diagonalen.',trapez:'{a}, {b}, {c} und {d} sind die Seiten. {a} und {c} sind parallel. {h} ist die Höhe.',dreieck:'{a}, {b} und {c} sind die Seiten. {h} ist die Höhe zur Grundlinie {g}.'};
+    let hint=fo(seiten[fig]);
+    return wahlAufg(nr,l,fig,'Welche Formel passt?<br>'+(z==='U'?'Umfang ':'Fläche ')+FG[fig]+': '+BU[z]+' = …',hint,WAHL[fig][nr],WARUM[z==='U'?'U':nr==='H'?'rhombusH':fig]+'<br>'+BU[z]+' = '+fo(WAHL[fig][nr][0]),fig+nr);
   }
-  function tSitu(l){let i=ri(0,SITU.length-1),s=SITU[i];return wahlAufg(l,s[0],s[2],s[0]==='quadrat'?fo('{a} ist die Seite.'):fo('{a} und {b} sind die Seiten.'),WAHL[s[0]][s[1]],WARUM[s[1]==='U'?'U':s[0]]+'<br>'+BU[s[1]]+' = '+fo(WAHL[s[0]][s[1]][0]),'situ'+i);}
+  function tSitu(l){let i=ri(0,SITU.length-1),s=SITU[i];return wahlAufg(s[1],l,s[0],s[2],s[0]==='quadrat'?fo('{a} ist die Seite.'):fo('{a} und {b} sind die Seiten.'),WAHL[s[0]][s[1]],WARUM[s[1]==='U'?'U':s[0]]+'<br>'+BU[s[1]]+' = '+fo(WAHL[s[0]][s[1]][0]),'situ'+i);}
   /* Formel umstellen: [Figur, Rechnung, richtig, falsch …] */
   const UMST=[
     ['quadrat','aU','{U} : 4','{U} · 4','{U} : 2','{U} − 4'],['rechteck','bA','{A} : {a}','{A} · {a}','{A} − {a}','{a} : {A}'],['parallelogramm','hA','{A} : {a}','{A} · {a}','{A} − {a}','{A} : 2'],
@@ -737,55 +872,65 @@ const TOPIC=(function(){
   function tUmstellen(l){
     let u=pick(l<=3?UMST.slice(0,3):UMST.slice(3)),s=SP[u[0]][u[1]],bek=reihe(s.g).map(k=>BU[k]);
     let b=bek.length>1?bek.slice(0,-1).join(', ')+' und '+bek[bek.length-1]:bek[0];
-    return wahlAufg(l,u[0],FN[u[0]]+': '+fo(s.f)+'<br>Du kennst '+b+'. Wie berechnest du '+BU[s.z]+'?','',u.slice(2),'Formel: '+fo(s.f)+'<br>Umstellen: '+fo(s.u),'um'+u[0]+u[1]);
+    return wahlAufg('',l,u[0],FN[u[0]]+': '+fo(s.f)+'<br>Du kennst '+b+'. Wie berechnest du '+BU[s.z]+'?','',u.slice(2),'Formel: '+fo(s.f)+'<br>Umstellen: '+fo(s.u),'um'+u[0]+u[1]);
   }
   /* Textaufgaben: [Figur, Rechnung, Einheit, passt(m), Text] */
   const TX_VOR=[
     ['rechteck','A','m',m=>m.a<=12&&m.b>=3,'Ein rechteckiges Zimmer ist {a} m lang und {b} m breit. Wie gross ist die Fläche des Bodens?'],
     ['rechteck','U','m',m=>m.a<=50,'Ein rechteckiger Garten ist {a} m lang und {b} m breit. Rundherum kommt ein Zaun. Wie lang ist der Zaun?'],
-    ['quadrat','U','m',m=>m.a<=12,'Ein quadratisches Beet hat {a} m lange Seiten. Rundherum kommt ein Rand aus Holz. Wie lang ist der Rand?'],
+    ['quadrat','U','m',m=>m.a<=6,'Ein quadratisches Beet hat {a} m lange Seiten. Rundherum kommt ein Rand aus Holz. Wie lang ist der Rand?'],
     ['quadrat','A','m',m=>m.a>=6,'Ein quadratischer Platz hat {a} m lange Seiten. Wie gross ist seine Fläche?'],
     ['dreieck','A','m',m=>m.g<=8&&m.h<=12&&m.h>m.g,'Ein dreieckiges Segel ist unten {g} m breit und {h} m hoch. Wie gross ist die Fläche des Segels?'],
-    ['dreieck','U','m',m=>m.a<=12,'Ein dreieckiges Beet hat Seiten von {a} m, {b} m und {c} m. Rundherum kommt ein Band. Wie lang ist das Band?'],
+    ['dreieck','U','m',m=>Math.max(m.a,m.b,m.c)<=8,'Ein dreieckiges Beet hat Seiten von {a} m, {b} m und {c} m. Rundherum kommt ein Band. Wie lang ist das Band?'],
     ['drachen','A','cm',m=>m.e>=40&&m.f>=20,'Ein Flugdrachen hat die Form eines Drachenvierecks. Die Diagonalen sind {e} cm und {f} cm lang. Wie gross ist seine Fläche?'],
-    ['parallelogramm','A','m',m=>m.a<=50,'Eine Wiese hat die Form eines Parallelogramms. Die Grundlinie ist {a} m lang. Die Höhe dazu ist {h} m. Wie gross ist die Wiese?'],
+    ['parallelogramm','A','m',m=>m.a>=20,'Eine Wiese hat die Form eines Parallelogramms. Die Grundlinie ist {a} m lang. Die Höhe dazu ist {h} m. Wie gross ist die Wiese?'],
     ['trapez','A','m',m=>m.a<=60,'Ein Garten hat die Form eines Trapezes. Die parallelen Seiten sind {a} m und {c} m lang. Ihr Abstand ist {h} m. Wie gross ist der Garten?'],
-    ['rhombus','U','cm',m=>m.a>=10,'Ein Schild hat die Form eines Rhombus. Jede Seite ist {a} cm lang. Rundherum kommt ein roter Streifen. Wie lang ist der Streifen?']];
+    ['rhombus','U','cm',m=>m.a>=20,'Ein Schild hat die Form eines Rhombus. Jede Seite ist {a} cm lang. Rundherum kommt ein roter Streifen. Wie lang ist der Streifen?']];
   const TX_RUECK=[
     ['rechteck','aA','m',m=>m.a<=50&&m.b>=3,'Ein rechteckiger Parkplatz ist {A} m² gross und {b} m breit. Wie lang ist er?'],
     ['rechteck','bU','m',m=>m.a<=50,'Für einen rechteckigen Garten braucht es {U} m Zaun. Der Garten ist {a} m lang. Wie breit ist er?'],
     ['quadrat','aU','cm',m=>1,'Aus einem {U} cm langen Draht wird ein Quadrat gebogen. Wie lang ist eine Seite?'],
     ['quadrat','aA','m',m=>1,'Ein quadratischer Platz ist {A} m² gross. Wie lang ist eine Seite?'],
-    ['quadrat','AU','m',m=>m.a<=12,'Um ein quadratisches Beet geht ein {U} m langer Zaun. Wie gross ist die Fläche des Beetes?'],
+    ['quadrat','AU','m',m=>m.a<=10,'Um einen quadratischen Garten geht ein {U} m langer Zaun. Wie gross ist die Fläche des Gartens?'],
     ['dreieck','hA','m',m=>m.g<=8&&m.h<=12&&m.h>m.g,'Ein dreieckiges Segel ist {A} m² gross. Unten ist es {g} m breit. Wie hoch ist es?'],
     ['drachen','fA','cm',m=>m.e>=40&&m.f>=20,'Ein Flugdrachen hat die Form eines Drachenvierecks. Seine Fläche ist {A} cm². Eine Diagonale ist {e} cm lang. Wie lang ist die andere Diagonale?'],
-    ['parallelogramm','hA','m',m=>m.a<=50,'Eine Wiese hat die Form eines Parallelogramms. Sie ist {A} m² gross. Die Grundlinie ist {a} m lang. Wie lang ist die Höhe dazu?'],
+    ['parallelogramm','hA','m',m=>m.a>=20,'Eine Wiese hat die Form eines Parallelogramms. Sie ist {A} m² gross. Die Grundlinie ist {a} m lang. Wie lang ist die Höhe dazu?'],
     ['trapez','hA','m',m=>m.a<=60,'Ein Garten hat die Form eines Trapezes. Er ist {A} m² gross. Die parallelen Seiten sind {a} m und {c} m lang. Wie gross ist ihr Abstand?'],
-    ['rhombus','aU','cm',m=>m.a>=10,'Ein Schild hat die Form eines Rhombus. Sein Umfang ist {U} cm. Wie lang ist eine Seite?']];
+    ['rhombus','aU','cm',m=>m.a>=20,'Ein Schild hat die Form eines Rhombus. Sein Umfang ist {U} cm. Wie lang ist eine Seite?']];
   function tText(l,liste){
-    let x=pick(liste),s=SP[x[0]][x[1]],m=suche(()=>{let v=GEN[s.q](l+1);return x[3](v)&&v;}),E=x[2];
-    return zahlAufg('ufformeln',l,x[0],s,m,E,'<div class="fz-steck">'+ein(x[4],m)+'</div><div class="fz-ges">Antwort in '+E+(s.z==='A'?'²':'')+'</div>');
+    let x=pick(liste),s=SP[x[0]][x[1]],keys=(x[4].match(/\{(\w)\}/g)||[]).join(''),m=masse(x[0],s,l,keys,x[3]),E=x[2];
+    let t=zahlAufg('ufformeln',l,x[0],s,m,E,'<div class="fz-steck">'+ein(x[4],m)+'</div><div class="fz-ges">Antwort in '+E+(s.z==='A'?'²':'')+'</div>');
+    t.geg='Gegeben: '+reihe(s.g).map(k=>BU[k]+' = '+mass(k,m,E)).join(', ')+'. Gesucht: '+BU[s.z]+'<br>';return t;
   }
 
   /* ---------- Level: [Gewicht, Figur, Rechnung] ---------- */
   const UF_LEVEL=[
     [[2,'quadrat','U'],[2,'quadrat','A'],[3,'rechteck','U'],[3,'rechteck','A']],
-    [[4,'parallelogramm','A'],[2,'parallelogramm','U'],[2,'rhombus','A'],[1,'rhombus','U'],[1,'rechteck','A'],[1,'rechteck','U']],
-    [[4,'drachen','A'],[2,'drachen','U'],[3,'rhombus','A2'],[1,'rhombus','A2a'],[1,'rhombus','U2'],[1,'parallelogramm','A'],[1,'parallelogramm','U'],[1,'rhombus','A']],
-    [[4,'trapez','A'],[2,'trapez','Av'],[1,'trapez','U'],[1,'trapez','Uv'],[1,'drachen','A'],[1,'rhombus','A2'],[1,'parallelogramm','A'],[1.5,'quadrat','aU'],[1,'quadrat','aA'],[1.5,'rechteck','bA'],[1,'rechteck','bU']],
-    [[1,'quadrat','aA'],[1,'quadrat','AU'],[1.5,'rechteck','bU'],[1,'rechteck','AU'],[2,'parallelogramm','hA'],[1,'parallelogramm','aA'],[1,'parallelogramm','bU'],[1,'rhombus','hA'],[1,'rhombus','aU'],[1,'rhombus','fA'],[2,'drachen','fA'],[1,'drachen','bU'],[2,'trapez','hA'],[1,'trapez','cA'],[1,'trapez','dU']]];
+    [[4,'parallelogramm','A'],[2.5,'parallelogramm','U'],[2,'rhombus','A'],[1.5,'rhombus','U']],
+    [[4,'drachen','A'],[2.5,'drachen','U'],[3,'rhombus','A2'],[1,'rhombus','A2a'],[1,'rhombus','U2']],
+    [[3,'trapez','A'],[1.5,'trapez','Av'],[1.2,'trapez','U'],[0.8,'trapez','Uv'],[1.5,'quadrat','aU'],[1,'quadrat','aA'],[1.5,'rechteck','bA'],[1.2,'rechteck','bU'],[0.6,'drachen','fk'],[0.6,'rhombus','fk']],
+    [[1,'quadrat','AU'],[1.5,'rechteck','bU'],[1,'rechteck','AU'],[2.2,'parallelogramm','hA'],[1.5,'parallelogramm','aA'],[1.5,'parallelogramm','bU'],[1.5,'rhombus','hA'],[1.5,'rhombus','aU'],[1,'rhombus','fA'],[1.5,'drachen','fA'],[1.5,'drachen','bU'],[0.9,'trapez','hA'],[0.3,'trapez','cA'],[1.2,'trapez','dU']]];
+  const DR_LEVEL=[
+    [[7,'U'],[4,'DR',{rahmen:'R'}],[3,'R',{rahmen:'R',zwei:1}],[6,'Ar']],
+    [[9,'Ai'],[3,'DR',{rahmen:'R'}],[3,'R',{rahmen:'R',zwei:1}],[2,'DP',{rahmen:'P'}],[3,'P',{rahmen:'P',zwei:1}]],
+    [[1,'As',{rot:1}],[1,'Aa',{rot:1}],[0.6,'Aa']],
+    [[1,'hi'],[1,'gi'],[0.4,'hs'],[0.4,'gs']],
+    [[2.5,'As',{rot:1}],[2.5,'hs',{rot:1}],[2.5,'gs',{rot:1}],[2,'cU',{rot:1}],[1,'RD',{rahmen:'R'}]]];
+  /* Mischung wie im Kopfrechnen Trainer: 80 % eigenes Level, je 10 % aus den zwei Leveln davor (Level 2: 80 % / 20 %) */
+  function mixLevel(l){let r=Math.random();return l===0||r<0.8?l:l===1||r<0.9?l-1:l-2;}
+  function taskDreiecke(l){let x=aus(DR_LEVEL[l]);return tDreieck(l,x[1],x[2]);}
   function aus(liste){return wpick(liste.map(x=>[x[0],x]));}
   function taskZeichnung(l){let x=aus(UF_LEVEL[l]);return tZeichnung(l,x[1],x[2]);}
   const FO_LEVEL=[
     [[3,()=>tWahl(0,pick(['quadrat','rechteck']),pick(['U','A']))],[2,()=>tSitu(0)],[5,()=>tZahlen(0,pick(['quadrat','rechteck']),pick(['U','A']))]],
-    [[5,()=>{let f=pick(['rechteck','parallelogramm']);return tTabelle(1,f,shuffle(['U','A']));}],[2,()=>tWahl(1,'parallelogramm',pick(['U','A']))],[3,()=>tZahlen(1,pick(['parallelogramm','parallelogramm','rechteck']),pick(['U','A','A']))]],
-    [[2,()=>tWahl(2,pick(['dreieck','rhombus','drachen']),pick(['U','A','A']))],[3,()=>{let f=pick(['dreieck','rhombus','drachen']);return tTabelle(2,f,f==='rhombus'?shuffle(['U','A']):['A','A']);}],
+    [[3,()=>{let f=pick(['rechteck','parallelogramm']);return tTabelle(1,f,shuffle(['U','A']));}],[2,()=>tWahl(1,'parallelogramm',pick(['U','A']))],[5,()=>tZahlen(1,pick(['parallelogramm','parallelogramm','rechteck']),pick(['U','A','A']))]],
+    [[1.5,()=>tText(2,TX_VOR.slice(0,4))],[2,()=>{let f=pick(['dreieck','rhombus','drachen']);return tWahl(2,f,pick(['U','A',f==='rhombus'?'H':'A']));}],[2,()=>{let f=pick(['dreieck','rhombus','drachen']);return tTabelle(2,f,f==='rhombus'?shuffle(['U','A']):['A','A']);}],
       [5,()=>{let x=pick([['dreieck','A'],['dreieck','A'],['dreieck','U'],['rhombus','A2'],['rhombus','A'],['rhombus','U'],['drachen','A'],['drachen','U']]);return tZahlen(2,x[0],x[1]);}]],
-    [[1,()=>tWahl(3,'trapez',pick(['U','A']))],[1,()=>tUmstellen(3)],[3,()=>tText(3,TX_VOR)],[2,()=>tZahlen(3,'trapez',pick(['A','A','Av','U']))],
-      [2,()=>{let x=pick([['quadrat','aU'],['quadrat','aA'],['rechteck','bA'],['parallelogramm','hA']]);return tZahlen(3,x[0],x[1]);}],[1.5,()=>pick([()=>tTabelle(3,'trapez',['A','A']),()=>tTabelle(3,'rechteck',shuffle(['A','bA'])),()=>tTabelle(3,'parallelogramm',shuffle(['U','hA']))])()]],
-    [[1.5,()=>tUmstellen(4)],[4,()=>tText(4,Math.random()<0.75?TX_RUECK:TX_VOR)],[1.5,()=>{let x=pick([['dreieck',['A','hA']],['drachen',['A','fA']],['rhombus',['aA','hA']],['trapez',['A','hA']]]);return tTabelle(4,x[0],shuffle(x[1]));}],
-      [3,()=>{let x=pick([['dreieck','hA'],['dreieck','gA'],['dreieck','cU'],['rhombus','fA'],['rhombus','aA'],['drachen','eA'],['drachen','bU'],['trapez','hA'],['trapez','cA'],['rechteck','bU'],['rechteck','AU'],['rhombus','AU']]);return tZahlen(4,x[0],x[1]);}]]];
-  function taskFormeln(l){return wpick(FO_LEVEL[l])();}
+    [[1,()=>tWahl(3,'trapez',pick(['U','A']))],[1,()=>tUmstellen(3)],[3,()=>tText(3,TX_VOR.slice(4))],[2,()=>tZahlen(3,'trapez',pick(['A','A','Av','U']))],
+      [2,()=>{let x=pick([['quadrat','aU'],['quadrat','aA'],['rechteck','bA'],['parallelogramm','hA'],['drachen','fk']]);return tZahlen(3,x[0],x[1]);}],[1.5,()=>pick([()=>tTabelle(3,'trapez',['A','A']),()=>tTabelle(3,'rechteck',shuffle(['A','bA'])),()=>tTabelle(3,'parallelogramm',shuffle(['U','hA']))])()]],
+    [[1.5,()=>tUmstellen(4)],[4,()=>tText(4,TX_RUECK)],[1.5,()=>{let x=pick([['dreieck',['A','hA']],['drachen',['A','fA']],['rhombus',['aA','hA']],['trapez',['A','hA']]]);return tTabelle(4,x[0],shuffle(x[1]));}],
+      [3,()=>{let x=pick([['dreieck','hA'],['dreieck','gA'],['dreieck','cU'],['rhombus','fA'],['rhombus','aA'],['drachen','eA'],['drachen','bU'],['trapez','hA'],['trapez','dU'],['parallelogramm','bU'],['rhombus','aU'],['rechteck','bU'],['rechteck','AU'],['rhombus','AU']]);return tZahlen(4,x[0],x[1]);}]]];
+  function taskFormeln(l,rennen){let t;do{t=wpick(FO_LEVEL[l])();}while(rennen&&t.kind==='tab');return t;}   /* Zeitrennen ohne Tabellen */
 
   /* ---------- Prüfen und Hilfe (Zahl, Tabelle, Formelwahl) ---------- */
   function ufWerte(t){return t.rows.map((r,i)=>{let inp=t.el&&t.el.querySelector('.fz-num[data-i="'+i+'"]');return inp?inp.value:'';});}
@@ -799,20 +944,33 @@ const TOPIC=(function(){
   function ufCheck(raw,t){
     if(t.kind==='num'){let v=zahlVon(raw);t.fehler=fehler(t.s,t.m,v);return v===t.m[t.s.z];}
     let w=ufWerte(t),v=w.map(zahlVon);t.ansText=t.rows.map((r,i)=>BU[r.s.z]+' = '+w[i].trim()).join(', ');
-    t.fehler=t.rows.map((r,i)=>{let f=fehler(r.s,r.m,v[i]);return f?'Zeile '+(i+1)+': '+f:'';}).filter(Boolean).join('<br>');
+    t.fehler=t.rows.map((r,i)=>{let f=fehler(r.s,r.m,v[i]);return f?(t.zwei?'':'Zeile '+(i+1)+': ')+f:'';}).filter(Boolean).join('<br>');
     let ok=true;t.rows.forEach((r,i)=>{let g=v[i]===r.m[r.s.z],inp=t.el.querySelector('.fz-num[data-i="'+i+'"]');inp.classList.toggle('gut',g);inp.classList.toggle('falsch',!g);if(!g)ok=false;});
     return ok;
   }
-  function hint(t){return t.fehler?'<div class="fz-help">💡 '+t.fehler+'</div>':'';}
+  function flaecheD(t){return t.cat==='dreiecke'&&(t.zwei||'ADR'.includes(t.s.z)||t.s.g.includes('A'));}
+  /* Hinweis zur falsch gewählten Formel */
+  function wahlFehler(t){
+    let v=t.state.sel.n,ok=t.need.n;if(!v||v===ok)return '';
+    if(t.kat){let W=WAHL[t.shape],z=t.kat==='U'?'U':'A';
+      if(z==='A'&&v===fo(W.U[0]))return 'Das ist die Formel für den Umfang. Gesucht ist die Fläche.';
+      if(z==='U'&&(v===fo(W.A[0])||(W.H&&v===fo(W.H[0]))))return 'Das ist die Formel für die Fläche. Gesucht ist der Umfang.';
+      if(ok===v+' : 2')return TF.halb;if(v===ok+' : 2')return '«Durch 2» braucht es hier nicht.';
+      return z==='U'?'Denke an den Weg rundherum: Welche Seiten zählst du zusammen?':fo('Welche Masse brauchst du für die Fläche '+FG[t.shape]+'?');}
+    if(ok.startsWith('2 · ')&&!v.startsWith('2 · '))return 'In der Formel steht «: 2». Rückwärts rechnest du zuerst mal 2.';
+    return 'Rechne rückwärts: Aus mal wird geteilt, aus plus wird minus.';
+  }
+  function hint(t){let f=(t.kind==='wahl'?wahlFehler(t):t.fehler)||(t.kind==='num'&&t.cat!=='dreiecke'?'Formel: '+fo(t.s.f):'')||(flaecheD(t)?halbSatz(t.rahmen==='P'||(!t.rahmen&&(t.m||{}).o>(t.m||{}).g)):'');return f?'<div class="fz-help">💡 '+f+'</div>':'';}
   function ufHelp(t,voll){
     if(t.kind==='wahl')return '<div class="fz-help">'+t.hilfe+'</div>';
-    let w=t.kind==='num'?'<b>Rechenweg</b><br>'+weg(t.s,t.m,t.E,voll):t.rows.map((r,i)=>'<b>Zeile '+(i+1)+'</b><br>'+weg(r.s,r.m,t.E,voll)).join('<br><br>');
-    return hint(t)+'<div class="fz-help">'+w+'</div>';
+    let w=t.kind==='num'?'<b>Rechenweg</b><br>'+(t.geg||'')+weg(t.s,t.m,t.E,voll):t.rows.map((r,i)=>'<b>'+(t.zwei?(i?'2. Dreieck':t.rahmen==='P'?'1. Parallelogramm':'1. Rechteck'):'Zeile '+(i+1))+'</b><br>'+weg(r.s,r.m,t.E,voll)).join('<br><br>');
+    return (t.fehler?hint(t):'')+(flaecheD(t)?halbBild(t):'')+'<div class="fz-help">'+w+'</div>';
   }
 
-  function makeTask(l,opt){
-    if(opt==='ufzeichnung')return taskZeichnung(l);
-    if(opt==='ufformeln')return taskFormeln(l);
+  function makeTask(l,opt,rennen){
+    if(opt==='ufzeichnung')return taskZeichnung(mixLevel(l));
+    if(opt==='ufformeln')return taskFormeln(mixLevel(l),rennen);
+    if(opt==='dreiecke')return taskDreiecke(mixLevel(l));
     if(l===0||l===1)return Math.random()<0.5?tTri2(l):tQuadName(l);
     if(l===2)return Math.random()<0.5?tReverse(l):(Math.random()<0.5?tTri2(l):tQuadName(l));
     if(l===3)return wpick([[28,tHouse],[18,tTriMulti],[20,tTriAngles],[22,tProps],[12,tExist]])(l);
@@ -895,7 +1053,7 @@ const TOPIC=(function(){
     id:'figuren',   /* NIE ändern: sonst gehen gespeicherte Lernstände verloren */
     title:'Figuren Trainer',
     subtitle:'Dreiecke und Vierecke bestimmen',
-    subtitles:{figuren:'Dreiecke und Vierecke bestimmen',ufzeichnung:'Umfang und Fläche von Vierecken berechnen',ufformeln:'Formeln wählen, einsetzen und umstellen'},
+    subtitles:{figuren:'Dreiecke und Vierecke bestimmen',ufzeichnung:'Umfang und Fläche von Vierecken berechnen',dreiecke:'Umfang und Fläche von Dreiecken berechnen',ufformeln:'Formeln wählen, einsetzen und umstellen'},
     levels:LEVELS,
     raceLevel:1,
     medals:['🥉 Bronze-Figurenmeister','🥈 Silber-Figurenmeister','🥇 Gold-Figurenmeister','💠 Platin-Figurenmeister','💎 Diamant-Figurenmeister'],
@@ -906,7 +1064,7 @@ const TOPIC=(function(){
       +'.fz-row.multi button.sel::before{content:"✓ "}.fz-pics{display:grid;grid-template-columns:repeat(2,minmax(0,220px));justify-content:center}.fz-pics button{padding:6px}.fz-pics button.sel{background:#e3efff;border-color:#1976d2;border-width:4px}'
       +'.yn2 button{min-width:110px;font-size:22px}.fz-steck{font-size:19px;color:#1b2733;background:#f3f7fd;border-radius:10px;padding:10px 14px;margin:8px auto;max-width:560px;text-align:left}.fz-gridwrap{margin:8px auto;max-width:420px}'
       +'.fz-tools{margin-top:4px}.fz-tools button{font-size:14px;padding:5px 12px;border-radius:8px;border:1px solid #90a4ae;background:#fff;cursor:pointer}.fz-msg{font-size:16px;color:#c62828;min-height:20px;margin-top:6px}.fz-cat{display:grid;grid-template-columns:118px minmax(0,1fr);align-items:center;gap:10px;max-width:760px;margin:8px auto;text-align:left}.fz-cl{font-size:15px;font-weight:bold;color:#455a64;text-align:right;line-height:1.25}.fz-cat .fz-row{display:grid;gap:8px;margin:0}.fz-grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.fz-grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.fz-grid5{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px!important}.fz-grid5 button{font-size:15px!important;padding:6px 3px!important}.fz-cat .fz-row button{font-size:16px;padding:8px 6px;line-height:1.2;min-height:44px;white-space:normal}.fz-cat .fz-name{width:100%;box-sizing:border-box;margin:0;text-align:left}@media(max-width:700px){.fz-cat{grid-template-columns:1fr;gap:4px}.fz-cl{text-align:left}.fz-grid5{grid-template-columns:repeat(3,minmax(0,1fr))}}.fz-name{font-size:20px;padding:8px 12px;width:min(360px,90%);border:2px solid #90a4ae;border-radius:10px;text-align:center;margin-top:4px}.fz-help{text-align:left;font-size:15px;line-height:1.5;background:#f7f9fc;border-radius:10px;padding:10px 12px;margin:6px 0}'
-      +'.fz-uf{max-width:420px}.fz-geg{font-size:20px;font-weight:bold;margin:8px 0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}.fz-ges{font-size:22px;font-weight:bold;color:#c62828;margin-top:10px}.fz-tab{border-collapse:collapse;margin:12px auto}.fz-tab th,.fz-tab td{border:1px solid #90a4ae;padding:8px 12px;font-size:19px;text-align:center;min-width:42px}.fz-tab th{background:#e3efff}.fz-tab small{font-weight:normal;font-size:13px;white-space:nowrap}.fz-num{width:70px;font-size:19px;padding:6px;text-align:center;border:2px solid #1976d2;border-radius:8px;box-sizing:border-box}.fz-num.gut{border-color:#2e7d32;background:#e8f5e9}.fz-num.falsch{border-color:#c62828;background:#ffebee}.fz-wahl{display:grid!important;grid-template-columns:repeat(2,minmax(0,240px));margin-top:14px!important}@media(max-width:700px){.fz-tab th,.fz-tab td{padding:6px 5px;font-size:17px;min-width:32px}.fz-num{width:58px}}',
+      +'.fz-uf{max-width:420px}.fz-geg{font-size:20px;font-weight:bold;margin:8px 0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}.fz-ges{font-size:22px;font-weight:bold;color:#c62828;margin-top:10px}.fz-tab{border-collapse:collapse;margin:12px auto}.fz-tab th,.fz-tab td{border:1px solid #90a4ae;padding:8px 12px;font-size:19px;text-align:center;min-width:42px}.fz-tab th{background:#e3efff}.fz-tab small{font-weight:normal;font-size:13px;white-space:nowrap}.fz-num{width:70px;font-size:19px;padding:6px;text-align:center;border:2px solid #1976d2;border-radius:8px;box-sizing:border-box}.fz-num.gut{border-color:#2e7d32;background:#e8f5e9}.fz-num.falsch{border-color:#c62828;background:#ffebee}.fz-wahl{display:grid!important;grid-template-columns:repeat(2,minmax(0,240px));margin-top:14px!important}.fz-zwei{font-size:20px;font-weight:bold;margin:8px 0}.fz-halb{display:flex;align-items:center;gap:14px}.fz-halb svg{flex:0 0 auto;max-width:45%}@media(max-width:700px){.fz-tab th,.fz-tab td{padding:6px 5px;font-size:17px;min-width:32px}.fz-num{width:58px}}',
     makeTask:makeTask,
     mount:mount,
     check:check,
@@ -914,7 +1072,7 @@ const TOPIC=(function(){
     helpExact:helpExact,
     hint:hint,
     incomplete:incomplete,
-    _test:{SP,GEN,mulOk,zeichne,geo,weg,WAHL,UMST,TX_VOR,TX_RUECK,UF_LEVEL,zahlVon,makeTri,makeQuad,classQuad,classTri,tFourth,tReverse,HOUSE}
+    _test:{SP,SD,DR_LEVEL,GEN,mulOk,zeichne,geo,weg,WAHL,UMST,TX_VOR,TX_RUECK,UF_LEVEL,zahlVon,mixLevel,makeTri,makeQuad,classQuad,classTri,tFourth,tReverse,HOUSE}
   };
 })();
 </script>
@@ -1403,7 +1561,7 @@ let solved=0,streak=0,xp=0,schutz=0,cookies=0,gameBest=0,current={},achs=[];
   kp.addEventListener('click',function(e){
     const b=e.target.closest('button[data-k]');if(!b)return;
     const k=b.getAttribute('data-k');
-    if(k==='ok'){checkAnswer();return;}
+    if(k==='ok'){pruefen(e);return;}
     answer.focus();
     let s=answer.selectionStart,t=answer.selectionEnd,v=answer.value;
     if(s==null){s=t=v.length;}
@@ -1522,9 +1680,9 @@ function buildLvlSel(){
 }
 function lvlSelChange(){
   let v=parseInt(lvlSel.value);
-  practiceLevel=(v===getLevel())?null:v;
   lvlSel.blur();
-  if(race.active||exam.active)return;
+  if(race.active||exam.active){lvlSel.value=playLevel();return;}   /* erst nach dem Rennen / der Prüfung */
+  practiceLevel=(v===getLevel())?null:v;
   feedback.innerHTML='';update();newTask();answer.focus();
 }
 if(TOPIC.options){
@@ -1548,7 +1706,7 @@ function newTask(forcedLevel){
   /* nie zweimal hintereinander genau dieselbe Aufgabe */
   const sig=t=>[t.cat,t.mode,t.kind,t.shape,t.answer,t.text].join('|');
   let tries=0;
-  do{current=TOPIC.makeTask(l,opt);tries++;}while(lastSig!==null&&sig(current)===lastSig&&tries<30);
+  do{current=TOPIC.makeTask(l,opt,forcedLevel!==undefined);tries++;}while(lastSig!==null&&sig(current)===lastSig&&tries<30);
   lastSig=sig(current);
   current.wrong=0;
   let taskEl=document.getElementById('task'),ausTabelle=taskEl.contains(document.activeElement);
@@ -1639,6 +1797,17 @@ function nochLeer(){
   let s=TOPIC.incomplete?TOPIC.incomplete(answer.value,current):'';
   if(s)feedback.innerHTML='✏️ '+s;
   return !!s;
+}
+/* Prüfen per Klick, Zahlentaste oder Enter: Doppelklick zählt nur einmal, Rückmeldung wird sichtbar, Cursor geht zurück ins Antwortfeld */
+function pruefen(e){
+  if(e&&e.detail>1){if(!current.noInput&&!document.documentElement.classList.contains('tk'))answer.focus({preventScroll:true});return;}
+  checkAnswer();
+  if(popup.style.display==='flex')return;
+  if(!document.documentElement.classList.contains('tk')){if(!current.noInput&&!answer.disabled)answer.focus({preventScroll:true});}
+  if(feedback.innerHTML&&!race.active&&current.wrong>0||/^✏️/.test(feedback.innerHTML)){
+    let r=feedback.getBoundingClientRect();
+    if(r.bottom>innerHeight||r.top<0)feedback.scrollIntoView({block:r.height>innerHeight*0.8?'start':'end',behavior:'smooth'});
+  }
 }
 function checkAnswer(){
   if(exam.active){examAnswer();return;}
@@ -1988,12 +2157,12 @@ function examFinish(){
   examGo('detail',0);
 }
 
-answer.addEventListener('keydown',e=>{if(e.key==='Enter')checkAnswer();});
-/* Aufgaben zum Anklicken: Enter prüft auch ohne Antwortzeile (nicht, wenn ein Pop-up oder das Spiel offen ist oder ein Knopf fokussiert ist) */
+answer.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.repeat)pruefen();});
+/* Aufgaben zum Anklicken: Enter prüft auch ohne Antwortzeile (nicht, wenn man in einem anderen Feld ist, ein Pop-up oder das Spiel offen ist oder ein Knopf fokussiert ist) */
 document.addEventListener('keydown',e=>{
   if(e.key!=='Enter'||e.repeat||gameOpen||!current||!current.noInput)return;
-  if(popup.style.display==='flex'||(e.target&&(e.target===answer||e.target.tagName==='BUTTON')))return;   /* Enter in der Antwortzeile hat schon geprüft (sonst würde die neue Klick-Aufgabe sofort mitgeprüft) */
-  checkAnswer();
+  if(popup.style.display==='flex'||(e.target&&(e.target===answer||e.target.tagName==='BUTTON'||e.target.tagName==='SELECT'||(e.target.tagName==='INPUT'&&!document.getElementById('task').contains(e.target)))))return;   /* Enter in der Antwortzeile hat schon geprüft (sonst würde die neue Klick-Aufgabe sofort mitgeprüft) */
+  pruefen();
 });
 
 /* ---------- Spiel (Belohnung für Cookies) ---------- */
