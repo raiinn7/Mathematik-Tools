@@ -72,7 +72,7 @@ h1{font-size:26px;margin:4px 0 6px}
    Levels der Kategorie «Dreiecke & Vierecke bestimmen»
      Level 1: einfache Formen, nicht gedreht. Dreieck: nach Winkeln und nach Seiten bestimmen.
               Viereck: Quadrat, Rechteck, Parallelogramm, Trapez
-     Level 2: alle Formen, gedreht: dazu Raute, Drachenviereck, gleichschenkliges Trapez, allgemeines Viereck,
+     Level 2: alle Formen, gedreht: dazu Rhombus, Drachenviereck, gleichschenkliges Trapez, allgemeines Viereck,
               gleichschenklig-rechtwinklige und gleichschenklig-stumpfwinklige Dreiecke
      Level 3: wie Level 2, die Hälfte umgekehrt: Name gegeben, richtige Figur aus 4 auswählen
      Level 4: Haus der Vierecke (alle passenden Namen), Dreieck aus Winkelangaben bestimmen,
@@ -94,8 +94,8 @@ const TOPIC=(function(){
   /* ---------- Namen ---------- */
   const W_ANG=['spitzwinklig','rechtwinklig','stumpfwinklig'];
   const W_SID=['gleichseitig','gleichschenklig','ungleichseitig'];
-  const QN={quadrat:'Quadrat',rechteck:'Rechteck',raute:'Raute',parallelogramm:'Parallelogramm',gltrapez:'gleichschenkliges Trapez',trapez:'Trapez',drachen:'Drachenviereck',allgemein:'allgemeines Viereck'};
-  const QART={quadrat:'ein',rechteck:'ein',raute:'eine',parallelogramm:'ein',gltrapez:'ein',trapez:'ein',drachen:'ein',allgemein:'ein'};
+  const QN={quadrat:'Quadrat',rechteck:'Rechteck',raute:'Rhombus',parallelogramm:'Parallelogramm',gltrapez:'gleichschenkliges Trapez',trapez:'Trapez',drachen:'Drachenviereck',allgemein:'allgemeines Viereck'};
+  const QART={quadrat:'ein',rechteck:'ein',raute:'ein',parallelogramm:'ein',gltrapez:'ein',trapez:'ein',drachen:'ein',allgemein:'ein'};
   /* Haus der Vierecke: welche Namen passen alle zu einer Figur (ohne «allgemeines Viereck») */
   const HOUSE={quadrat:['quadrat','rechteck','raute','parallelogramm','gltrapez','trapez','drachen'],rechteck:['rechteck','parallelogramm','gltrapez','trapez'],raute:['raute','parallelogramm','trapez','drachen'],
     parallelogramm:['parallelogramm','trapez'],gltrapez:['gltrapez','trapez'],trapez:['trapez'],drachen:['drachen'],allgemein:[]};
@@ -209,7 +209,7 @@ const TOPIC=(function(){
   function figSvg(f,rot,o){o=o||{};let W=o.W||320,H=o.H||230;let P=placeFig(f,rot,W,H,o.pad||26);return svgFig(f,P,W,H,o);}
 
   /* ---------- Bausteine der Antworten ---------- */
-  function cat(label,row,list){return '<div class="fz-cat"><div class="fz-cl">'+label+'</div><div class="fz-row one fz-grid'+list.length+'" data-row="'+row+'">'+list.map(v=>'<button type="button" data-v="'+v+'">'+v.replace('gegenüberliegende','gegen\u00ADüber\u00ADliegende').replace('gleichschenklig','gleich\u00ADschenklig').replace('ungleichseitig','ungleich\u00ADseitig')+'</button>').join('')+'</div></div>';}
+  function cat(label,row,list){return '<div class="fz-cat"><div class="fz-cl">'+label+'</div><div class="fz-row one fz-grid'+list.length+'" data-row="'+row+'">'+list.map(v=>'<button type="button" data-v="'+v+'">'+v.replace('gegenüberliegende','gegen\u00ADüber\u00ADliegende').replace('schenklig','\u00ADschenklig').replace('seitig','\u00ADseitig').replace('winklig','\u00ADwinklig')+'</button>').join('')+'</div></div>';}
   function btns(cls,row,list){return '<div class="fz-row '+cls+'" data-row="'+row+'">'+list.map(v=>'<button type="button" data-v="'+v+'">'+v+'</button>').join('')+'</div>';}
   function headQ(q,hint){return '<div class="fz-q">'+q+'</div>'+(hint?'<div class="fz-hint">'+hint+'</div>':'');}
 
@@ -319,7 +319,7 @@ const TOPIC=(function(){
     for(;;){list=shuffle(PROPS).slice(0,4);let n=list.filter(p=>p[1].indexOf(k)>=0).length;if(n===0&&Math.random()<0.6)continue;if(n===4&&Math.random()<0.6)continue;break;}
     let t={cat:'figuren',level:l,kind:'props',key:k,interactive:true,noInput:true,state:{set:{}},text:'props '+k+list.map(p=>p[0]).join(),topic:'props'};
     t.multi=list.filter(p=>p[1].indexOf(k)>=0).map(p=>p[0]);t.answer=t.multi.join(' / ')||'keine';t.list=list;
-    const DAT={quadrat:'jedem Quadrat',rechteck:'jedem Rechteck',raute:'jeder Raute',parallelogramm:'jedem Parallelogramm',gltrapez:'jedem gleichschenkligen Trapez',trapez:'jedem Trapez',drachen:'jedem Drachenviereck'};
+    const DAT={quadrat:'jedem Quadrat',rechteck:'jedem Rechteck',raute:'jedem Rhombus',parallelogramm:'jedem Parallelogramm',gltrapez:'jedem gleichschenkligen Trapez',trapez:'jedem Trapez',drachen:'jedem Drachenviereck'};
     t.html=headQ('Was stimmt <b>bei '+DAT[k]+'</b>?','Es können keine, eine, mehrere oder alle Aussagen richtig sein. Wenn keine stimmt, klicke einfach auf Prüfen.')
       +'<div class="fz-row multi opts" data-row="m">'+list.map(p=>'<button type="button" data-v="'+p[0]+'">'+p[0]+'</button>').join('')+'</div>';
     return t;
@@ -335,11 +335,11 @@ const TOPIC=(function(){
     ['ein spitzwinkliges Dreieck, das gleichseitig ist',1,'Jedes gleichseitige Dreieck ist spitzwinklig (3 × 60°).'],
     ['ein stumpfwinkliges Dreieck, das ungleichseitig ist',1,'Zum Beispiel mit den Winkeln 110°, 40° und 30°.'],
     ['ein Dreieck mit den Winkeln 50°, 60° und 80°',0,'50° + 60° + 80° = 190°. Die Winkelsumme muss 180° sein.'],
-    ['eine Raute mit einem rechten Winkel',1,'Das ist ein Quadrat.'],
+    ['einen Rhombus mit einem rechten Winkel',1,'Das ist ein Quadrat.'],
     ['ein Trapez, das gleichzeitig ein Parallelogramm ist',1,'Jedes Parallelogramm hat parallele Seiten, ist also auch ein Trapez.'],
     ['ein Rechteck, das kein Parallelogramm ist',0,'Bei jedem Rechteck sind die gegenüberliegenden Seiten parallel.'],
     ['ein Viereck mit genau drei rechten Winkeln',0,'Die Winkelsumme im Viereck ist 360°: Der vierte Winkel wäre auch 90°.'],
-    ['ein Drachenviereck, das eine Raute ist',1,'Jede Raute ist auch ein Drachenviereck.'],
+    ['ein Drachenviereck, das ein Rhombus ist',1,'Jeder Rhombus ist auch ein Drachenviereck.'],
     ['ein Quadrat, das kein Rechteck ist',0,'Jedes Quadrat hat vier rechte Winkel, ist also ein Rechteck.']];
   function tExist(l){
     let e=pick(EXIST);
@@ -393,8 +393,8 @@ const TOPIC=(function(){
     ['ein gleichschenklig-spitzwinkliges Dreieck',f=>f[0]==='spitzwinklig'&&f[1]!=='ungleichseitig'],['ein ungleichseitig-rechtwinkliges Dreieck',f=>f[0]==='rechtwinklig'&&f[1]==='ungleichseitig'],
     ['ein ungleichseitig-stumpfwinkliges Dreieck',f=>f[0]==='stumpfwinklig'&&f[1]==='ungleichseitig'],['ein spitzwinkliges, ungleichseitiges Dreieck',f=>f[0]==='spitzwinklig'&&f[1]==='ungleichseitig']];
   const DRAW_Q=[['quadrat','ein Quadrat',''],['quadrat','ein schräg stehendes Quadrat (keine Seite waagrecht)','schraeg'],['rechteck','ein Rechteck (kein Quadrat)',''],['rechteck','ein schräg stehendes Rechteck (kein Quadrat, keine Seite waagrecht)','schraeg'],
-    ['raute','eine Raute (kein Quadrat)',''],['parallelogramm','ein Parallelogramm (kein Rechteck und keine Raute)',''],['trapez','ein Trapez (mit genau einem Paar paralleler Seiten, nicht gleichschenklig)',''],
-    ['gltrapez','ein gleichschenkliges Trapez (kein Rechteck)',''],['drachen','ein Drachenviereck (keine Raute)','']];
+    ['raute','einen Rhombus (kein Quadrat)',''],['parallelogramm','ein Parallelogramm (kein Rechteck und kein Rhombus)',''],['trapez','ein Trapez (mit genau einem Paar paralleler Seiten, nicht gleichschenklig)',''],
+    ['gltrapez','ein gleichschenkliges Trapez (kein Rechteck)',''],['drachen','ein Drachenviereck (kein Rhombus)','']];
   function tDraw(l){
     let t={cat:'figuren',level:l,kind:'draw',interactive:true,noInput:true,state:{pts:[]},topic:'draw'};
     if(Math.random()<0.4){let d=pick(DRAW_TRI);t.n=3;t.req=d[0];t.ok=d[1];t.topic='tri';}
@@ -424,7 +424,7 @@ const TOPIC=(function(){
         let x=k==='gltrapez'?(b-tp)/2:ri(0,b-tp);if(k==='gltrapez'&&(b-tp)%2)continue;if(k==='trapez'&&2*x===b-tp)continue;Dd=[A[0]+x,A[1]-h];C=[Dd[0]+tp,Dd[1]];}
       let P=[A,B,C,Dd];if(!inGrid(P))continue;let cq=classQuad(P);if(!cq.k||cq.k!==k)continue;
       let t={cat:'figuren',level:l,kind:'fourth',interactive:true,noInput:true,state:{pts:[]},fixed:[A,B,C],target:k,n:1,sol:Dd,topic:'quad'};
-      let extra=k==='rechteck'?' (kein Quadrat)':k==='raute'?' (kein Quadrat)':k==='parallelogramm'?' (kein Rechteck und keine Raute)':k==='drachen'?' (keine Raute)':k==='trapez'?' (nicht gleichschenklig, kein Parallelogramm)':k==='gltrapez'?' (kein Rechteck)':'';
+      let extra=k==='rechteck'?' (kein Quadrat)':k==='raute'?' (kein Quadrat)':k==='parallelogramm'?' (kein Rechteck und kein Rhombus)':k==='drachen'?' (kein Rhombus)':k==='trapez'?' (nicht gleichschenklig, kein Parallelogramm)':k==='gltrapez'?' (kein Rechteck)':'';
       t.req=QART[k]+' '+QN[k]+extra;t.text='fourth '+k+P.join(';');t.answer='D('+Dd.join('|')+')';
       t.html=headQ('Ergänze den Punkt D so, dass ABCD '+t.req+' wird.','Klicke auf den Gitterpunkt, wo D liegen soll.')+'<div class="fz-gridwrap"></div><div class="fz-msg"></div>';
       return t;
@@ -945,6 +945,13 @@ const TOPIC=(function(){
     if(t.kind==='num')return String(raw).trim()===''?'Schreibe zuerst dein Resultat.':isNaN(zahlVon(raw))?'Schreibe dein Resultat als Zahl.':'';
     if(t.kind==='tab'){let w=ufWerte(t);return w.some(x=>!x.trim())?'Fülle zuerst beide Lücken aus.':w.some(x=>isNaN(zahlVon(x)))?'Schreibe in jede Lücke eine Zahl.':'';}
     if(t.kind==='wahl')return t.state.sel.n?'':'Wähle zuerst eine Antwort.';
+    if(t.need){
+      let k=Object.keys(t.need);if(k.some(x=>!t.state.sel[x]))return k.length>1?'Wähle zuerst in jeder Zeile eine Antwort.':'Wähle zuerst eine Antwort.';
+      let inp=t.askName&&t.el&&t.el.querySelector('.fz-name');return inp&&!inp.value.trim()?'Schreibe zuerst den Namen des Vierecks.':'';
+    }
+    if(t.multi&&t.kind!=='props')return Object.values(t.state.set).some(Boolean)?'':'Wähle zuerst mindestens eine Antwort.';   /* props: «keine stimmt» ist eine gültige Antwort */
+    if(t.kind==='draw'&&t.state.pts.length<t.n)return 'Setze zuerst alle '+t.n+' Ecken. Bis jetzt: '+t.state.pts.length+'.';
+    if(t.kind==='fourth'&&!t.state.pts.length)return 'Klicke zuerst einen Gitterpunkt für D an.';
     return '';
   }
   function ufCheck(raw,t){
@@ -1014,8 +1021,29 @@ const TOPIC=(function(){
       let rb=el.querySelector('.fz-reset');if(rb)rb.addEventListener('click',()=>{t.state.pts=[];el.querySelector('.fz-msg').textContent='';draw();rb.blur();});
     }
   }
-  function msg(t,s){if(t.el){let m=t.el.querySelector('.fz-msg');if(m)m.innerHTML=s;}}
+  /* eigene und richtige Antwort für die Prüfungsauswertung (Klick- und Zeichenaufgaben der ersten Kategorie) */
+  const LAGE=['Figur oben links','Figur oben rechts','Figur unten links','Figur unten rechts'];
+  const BSP={quadrat:[[1,1],[4,1],[4,4],[1,4]],quadratschraeg:[[2,1],[4,2],[3,4],[1,3]],rechteck:[[1,1],[5,1],[5,3],[1,3]],rechteckschraeg:[[2,1],[6,3],[5,5],[1,3]],raute:[[1,1],[3,2],[4,4],[2,3]],
+    parallelogramm:[[1,1],[4,1],[5,3],[2,3]],trapez:[[1,4],[6,4],[4,1],[2,1]],gltrapez:[[1,4],[6,4],[5,1],[2,1]],drachen:[[1,3],[2,1],[6,3],[2,5]]};
+  function bspDreieck(t){for(;;){let P=[0,1,2].map(()=>[ri(0,GX),ri(0,GY)]),c=classTri(P);if(c&&t.ok(c)&&Math.abs(crs(iv(P[0],P[1]),iv(P[0],P[2])))>=5)return P;}}
+  function antworten(t){
+    if(t.kind==='rev'){t.ansText=LAGE[t.state.sel.p];t.solText=LAGE[t.need.p];}
+    else if(t.need){
+      t.ansText=Object.keys(t.need).map(k=>t.state.sel[k]).join(' · ');t.solText=Object.values(t.need).join(' · ');
+      if(t.askName){let inp=t.el&&t.el.querySelector('.fz-name');t.ansText+=' · '+(inp?inp.value.trim():'');t.solText+=' · '+QN[t.key];}
+    }else if(t.multi){t.ansText=Object.keys(t.state.set).filter(k=>t.state.set[k]).join(' / ')||'keine';t.solText=t.multi.join(' / ')||'keine';}
+    else{
+      let bild=P=>'<div class="fz-gridwrap">'+gridSvg(t.fixed||[],P,true)+'</div>',kopf=t.html.split('<div class="fz-gridwrap">')[0];
+      t.viewHtml=kopf+bild(t.state.pts);t.ansText=(t.meldung||'').replace(/<[^>]+>/g,'')||'siehe Bild';
+      t.solText=(t.kind==='draw'?'zum Beispiel so':'so')+bild(t.kind==='fourth'?[t.sol]:t.n===3?bspDreieck(t):BSP[t.target+(t.flag||'')]);
+    }
+  }
+  function msg(t,s){t.meldung=s;if(t.el){let m=t.el.querySelector('.fz-msg');if(m)m.innerHTML=s;}}
   function check(raw,t){
+    if(t.cat!=='figuren')return pruefe(raw,t);
+    t.meldung='';let ok=pruefe(raw,t);if(!ok)antworten(t);return ok;
+  }
+  function pruefe(raw,t){
     if(t.kind==='num'||t.kind==='tab')return ufCheck(raw,t);
     if(t.kind==='wahl')t.ansText=t.state.sel.n||'';
     if(t.need){for(const k in t.need)if(t.state.sel[k]!==t.need[k])return false;if(t.askName){let inp=t.el&&t.el.querySelector('.fz-name');if(!inp||!nameOk(inp.value,t.key))return false;}return true;}
@@ -1024,7 +1052,7 @@ const TOPIC=(function(){
       let P=t.state.pts;if(P.length<t.n){msg(t,'Du hast erst '+P.length+' von '+t.n+' Ecken gesetzt.');return false;}
       if(t.n===3){let c=classTri(P);if(!c){msg(t,'Die drei Punkte liegen auf einer Geraden.');return false;}if(t.ok(c))return true;msg(t,'Du hast ein <b>'+c[1]+'-'+c[0]+'es</b> Dreieck gezeichnet.');return false;}
       let c=classQuad(P);if(c.bad){msg(t,c.bad);return false;}
-      if(c.k!==t.target){msg(t,'Du hast '+QART[c.k]+' <b>'+QN[c.k]+'</b> gezeichnet.');return false;}
+      if(c.k!==t.target){msg(t,'Du hast '+(c.k==='raute'?'einen':QART[c.k])+' <b>'+QN[c.k]+'</b> gezeichnet.');return false;}
       if(t.flag==='schraeg'){for(let i=0;i<4;i++){let e=iv(P[i],P[(i+1)%4]);if(e[0]===0||e[1]===0){msg(t,'Richtig ist es ein '+QN[c.k]+', aber es soll schräg stehen: Keine Seite darf waagrecht oder senkrecht sein.');return false;}}}
       return true;
     }
@@ -1038,8 +1066,8 @@ const TOPIC=(function(){
 
   /* ---------- Hilfe ---------- */
   const H_TRI='<div class="fz-help"><b>Dreiecke nach den Winkeln</b><br>spitzwinklig: alle drei Winkel kleiner als 90°<br>rechtwinklig: ein Winkel genau 90° (Zeichen ∟)<br>stumpfwinklig: ein Winkel grösser als 90°<br><br><b>Dreiecke nach den Seiten</b><br>gleichseitig: alle drei Seiten gleich lang<br>gleichschenklig: zwei Seiten gleich lang (die Schenkel)<br>ungleichseitig: alle Seiten verschieden lang<br><br>Gleich grosse Winkel haben den gleichen Buchstaben (α und α). Sind zwei Winkel gleich gross, sind auch zwei Seiten gleich lang: Das Dreieck ist gleichschenklig. Sind alle drei Winkel gleich gross (60°), ist es gleichseitig. Ein gleichseitiges Dreieck ist auch gleichschenklig.</div>';
-  const H_QUAD='<div class="fz-help"><b>Vierecke</b><br>Quadrat: 4 gleich lange Seiten und 4 rechte Winkel<br>Rechteck: 4 rechte Winkel, gegenüberliegende Seiten gleich lang<br>Raute: 4 gleich lange Seiten, gegenüberliegende Seiten parallel<br>Parallelogramm: gegenüberliegende Seiten parallel und gleich lang<br>Trapez: (mindestens) ein Paar parallele Seiten<br>gleichschenkliges Trapez: Trapez, bei dem die beiden anderen Seiten gleich lang sind<br>Drachenviereck: zwei Paare benachbarter Seiten gleich lang<br>allgemeines Viereck: nichts davon<br><br>Gänsefüsschen in gleicher Farbe = parallele Seiten · ∟ = rechter Winkel · gleicher Buchstabe = gleich grosse Winkel</div>';
-  const H_HOUSE='<div class="fz-help"><b>Haus der Vierecke</b><br>Ein Quadrat ist auch ein Rechteck, eine Raute, ein Parallelogramm, ein (gleichschenkliges) Trapez und ein Drachenviereck.<br>Ein Rechteck ist auch ein Parallelogramm und ein (gleichschenkliges) Trapez.<br>Eine Raute ist auch ein Parallelogramm, ein Trapez und ein Drachenviereck.<br>Ein Parallelogramm ist auch ein Trapez.<br>Ein gleichschenkliges Trapez ist auch ein Trapez.</div>';
+  const H_QUAD='<div class="fz-help"><b>Vierecke</b><br>Quadrat: 4 gleich lange Seiten und 4 rechte Winkel<br>Rechteck: 4 rechte Winkel, gegenüberliegende Seiten gleich lang<br>Rhombus: 4 gleich lange Seiten, gegenüberliegende Seiten parallel<br>Parallelogramm: gegenüberliegende Seiten parallel und gleich lang<br>Trapez: (mindestens) ein Paar parallele Seiten<br>gleichschenkliges Trapez: Trapez, bei dem die beiden anderen Seiten gleich lang sind<br>Drachenviereck: zwei Paare benachbarter Seiten gleich lang<br>allgemeines Viereck: nichts davon<br><br>Gänsefüsschen in gleicher Farbe = parallele Seiten · ∟ = rechter Winkel · gleicher Buchstabe = gleich grosse Winkel</div>';
+  const H_HOUSE='<div class="fz-help"><b>Haus der Vierecke</b><br>Ein Quadrat ist auch ein Rechteck, ein Rhombus, ein Parallelogramm, ein (gleichschenkliges) Trapez und ein Drachenviereck.<br>Ein Rechteck ist auch ein Parallelogramm und ein (gleichschenkliges) Trapez.<br>Ein Rhombus ist auch ein Parallelogramm, ein Trapez und ein Drachenviereck.<br>Ein Parallelogramm ist auch ein Trapez.<br>Ein gleichschenkliges Trapez ist auch ein Trapez.</div>';
   function help(t){
     let h='';
     if(t.kind==='num'||t.kind==='tab'||t.kind==='wahl')return ufHelp(t,false);
@@ -1078,7 +1106,7 @@ const TOPIC=(function(){
     helpExact:helpExact,
     hint:hint,
     incomplete:incomplete,
-    _test:{SP,SD,DR_LEVEL,GEN,mulOk,zeichne,geo,weg,WAHL,UMST,TX_VOR,TX_RUECK,UF_LEVEL,zahlVon,mixLevel,makeTri,makeQuad,classQuad,classTri,tFourth,tReverse,HOUSE}
+    _test:{BSP,bspDreieck,DRAW_TRI,DRAW_Q,SP,SD,DR_LEVEL,GEN,mulOk,zeichne,geo,weg,WAHL,UMST,TX_VOR,TX_RUECK,UF_LEVEL,zahlVon,mixLevel,makeTri,makeQuad,classQuad,classTri,tFourth,tReverse,HOUSE}
   };
 })();
 </script>
@@ -2053,7 +2081,7 @@ function examAnswer(){
   let p=exam.plan[exam.idx],r={cat:p.cat,l:p.l,ok:ok};
   if(!ok){   /* falsche Aufgabe samt Erklärung merken, damit man sie später ansehen kann */
     r.html=current.viewHtml||current.html||null;r.text=current.text||'';
-    r.ans=(current.ansText!=null?current.ansText:current.noInput?'':answer.value.trim()).replace(/[<>&]/g,'').slice(0,80);
+    r.ans=(current.ansText!=null?current.ansText:current.noInput?'':answer.value.trim()).replace(/[<>&]/g,'').slice(0,400);
     r.sol=current.solText?current.solText:(current.noInput||current.answer==null)?'':String(current.answer).replace(/[<>&]/g,'').replace(/^(-?\d+)\.(\d+)$/,'$1,$2');   /* richtige Antwort */
     try{r.help=(TOPIC.helpExact?TOPIC.helpExact(current):TOPIC.help(current))||'';}catch(e){r.help='';}
   }
